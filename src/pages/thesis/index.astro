@@ -9,6 +9,7 @@ import BackLink from '../../components/BackLink.astro';
   title="Bodies (in)form"
   description="Bodies (in)form: Reconceptualising Embodied Design as Intercorporeal Encounters"
 >
+<article class="thesis">
 <section class="g th th-hero"><div class="th-in">
 <BackLink href="/">Back to home</BackLink>
 <h1 class="statement">Bodies (in)form: Reconceptualising Embodied Design as Intercorporeal Encounters</h1>
@@ -22,6 +23,7 @@ import BackLink from '../../components/BackLink.astro';
 <section class="g th th-ph"><div class="th-in"><div class="th-placeholder" role="img" aria-label="Image placeholder, metaphor chapter spread (thesis-spread-metaphor.jpg)">Image · metaphor chapter spread (thesis-spread-metaphor.jpg)</div></div></section>
 <section class="g th th-related"><div class="th-in"><div><h2 class="head statement">Related projects</h2></div><div class="rows hov sub"><a class="row sub" href="/academic-artistic/stepping-with-theatre-practitioners/"><span class="c-t"><span class="t">Stepping: With Theatre Practitioners</span><span class="sum">This research project formed the third chapter of my doctoral thesis, where I collaborate with Dr Göze Saner, to design new approaches to performer…</span></span><span class="c-r m">Research · 2016</span><span class="c-c m">Role · Researcher<br />Collaborators · Dr Göze Saner<br />Institution · Goldsmiths, UoL<br /></span><span class="c-y m" aria-hidden="true">→</span></a><a class="row sub" href="/academic-artistic/climbing-with-routesetters/"><span class="c-t"><span class="t">Climbing: With Routesetters</span><span class="sum">This research project formed the fourth chapter of my doctoral thesis where I conduct a first-person study of the embodied practice of routesetting to…</span></span><span class="c-r m">Research · 2024</span><span class="c-c m">Role · Researcher<br />Collaborators · Mile End Wall and Staff<br />Institution · Goldsmiths, UoL<br /></span><span class="c-y m" aria-hidden="true">→</span></a></div></div></section>
 
+</article>
 <ContactBlock />
 </BaseLayout>
 
@@ -31,11 +33,11 @@ import BackLink from '../../components/BackLink.astro';
   section.g.th { padding-bottom: clamp(64px, 7vw, 128px); }
   /* Top: back link, title, the facts as a row of ruled cells ending in the download */
   section.g.th-hero { padding-top: clamp(48px, 6vw, 120px); }
-  .th-hero h1 { max-width: 18ch; margin: clamp(16px, 1.6vw, 28px) 0 0; font-size: clamp(40px, 5vw, 96px); line-height: 1.04; }
+  .th-hero h1 { max-width: 18ch; margin: clamp(16px, 1.6vw, 28px) 0 0; font-size: clamp(2.5rem, calc(1.25rem + 3.611vw), 6rem); line-height: 1.04; }
   .th-facts { display: flex; flex-wrap: wrap; margin-top: clamp(40px, 4vw, 72px); border-top: var(--rw) solid var(--ink); border-bottom: var(--rw) solid var(--ink); }
   .th-facts > * { flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 18px 0; }
   .th-facts > * > span:first-child { color: var(--grey); }
-  .th-facts > * > span:last-child { font-family: var(--serif); font-size: clamp(20px, 1.6vw, 26px); line-height: 1.15; letter-spacing: -.02em; }
+  .th-facts > * > span:last-child { font-family: var(--serif); font-size: clamp(1.25rem, calc(0.625rem + 0.906vw), 1.625rem); line-height: 1.15; letter-spacing: -.02em; }
   .th-dl { padding-left: 20px !important; background: var(--hl-bg); color: var(--hl-ink); transition: background-color .15s; }
   .th-dl:hover { background: var(--ink); color: var(--bg); }
   .th-dl > span:first-child { color: inherit !important; }
@@ -44,13 +46,13 @@ import BackLink from '../../components/BackLink.astro';
   .th-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 7; padding: 16px; border: var(--rw) solid var(--ink); background: var(--hl-bg); color: var(--hl-ink); text-align: center; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
   /* Quote */
   blockquote { max-width: 26ch; margin: 0; }
-  blockquote p { font-size: clamp(32px, 3.6vw, 68px); line-height: 1.08; }
+  blockquote p { font-size: clamp(2rem, calc(1rem + 2.489vw), 4.25rem); line-height: 1.08; }
   blockquote footer { margin-top: 28px; color: var(--grey); }
   blockquote cite { font-style: italic; text-transform: none; }
   /* Abstract: the download on the left, the text in a reading column */
   .th-abstract .th-in > div:last-child { display: flex; flex-wrap: wrap; gap: 32px clamp(32px, 5vw, 96px); margin-top: clamp(28px, 2.6vw, 44px); }
   .th-abstract .th-in > div:last-child > div:first-child { flex: 1 1 220px; max-width: 300px; }
-  .th-abstract .th-in > div:last-child > div:last-child { flex: 999 1 560px; min-width: 0; max-width: 760px; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.6; letter-spacing: -.012em; color: var(--body); font-weight: 400; }
+  .th-abstract .th-in > div:last-child > div:last-child { flex: 999 1 560px; min-width: 0; max-width: 760px; font-size: clamp(1rem, calc(0.5rem + 0.594vw), 1.188rem); line-height: 1.6; letter-spacing: -.012em; color: var(--body); font-weight: 400; }
   .th-abstract p + p { margin-top: 1em; }
   .th-abstract em { color: var(--ink); }
   /* Outline: chapter label, title, summary */
@@ -58,7 +60,7 @@ import BackLink from '../../components/BackLink.astro';
   .th-outline li { padding: clamp(20px, 2vw, 32px) 0; border-bottom: 1px solid var(--ink); align-items: baseline; }
   .ch-n { grid-column: 1 / 3; color: var(--grey); }
   .ch-t { grid-column: 3 / 6; }
-  .ch-t h3 { margin: 0; font-size: clamp(22px, 1.9vw, 32px); line-height: 1.12; }
+  .ch-t h3 { margin: 0; font-size: clamp(1.375rem, calc(0.688rem + 1.136vw), 2rem); line-height: 1.12; }
   .ch-b { grid-column: 6 / -1; max-width: 72ch; font-size: 15px; line-height: 1.6; }
   .ch-b em { color: var(--ink); }
   .ch-link { margin-top: 16px; }

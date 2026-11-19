@@ -58,7 +58,7 @@ const current = Astro.url.pathname;
   a.sub { align-items: baseline; padding: clamp(8px, 1.3vh, 18px) 0; color: var(--ink); }
   a.sub:focus-visible { outline: none; }
   .mi-n { grid-column: 1 / 2; font: 600 12px var(--mono); letter-spacing: .04em; color: var(--grey); }
-  .mi-t { grid-column: 2 / 11; font-size: clamp(30px, min(4.8vw, 7vh), 76px); line-height: 1.08; }
+  .mi-t { grid-column: 2 / 11; font-size: clamp(1.875rem, min(calc(.9rem + 3.8vw), 7vh), 4.75rem); line-height: 1.08; }
   /* The marker sweeps in behind the item under the cursor, and marks the current page */
   .mk-hl { padding: .09em .08em .05em; margin: 0 -.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 0% 100%; transition: background-size .45s var(--e), color .2s ease; }
   a:hover .mk-hl, a:focus-visible .mk-hl, a[aria-current] .mk-hl { background-size: 100% 100%; color: var(--hl-ink); }

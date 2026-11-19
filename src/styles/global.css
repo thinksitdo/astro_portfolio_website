@@ -67,7 +67,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* ---------- Type ---------- */
 .statement { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 72; letter-spacing: -.03em; line-height: 1.08; }
 .statement em { font-style: italic; letter-spacing: -.02em; }
-.copy { font-size: clamp(16px, 1.15vw, 19px); line-height: 1.5; letter-spacing: -.012em; color: var(--body); font-weight: 400; }
+.copy { font-size: clamp(1rem, calc(0.5rem + 0.594vw), 1.188rem); line-height: 1.5; letter-spacing: -.012em; color: var(--body); font-weight: 400; }
 .copy a { color: var(--ink); font-weight: 500; border-bottom: 1px solid currentColor; }
 .copy a:hover { background: var(--hl-bg); color: var(--hl-ink); border-color: transparent; }
 .label { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
@@ -79,15 +79,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* ---------- Sections ---------- */
 section.g { padding-bottom: clamp(96px, 10vw, 184px); }
 /* Every section opens the same way: a heavy rule, the section's name, then a statement with one marked phrase */
-.head { grid-column: 1 / -1; margin: 0; padding-top: clamp(28px, 2.6vw, 48px); border-top: 3px solid var(--ink); font-size: clamp(40px, 4.8vw, 92px); line-height: 1.04; }
-section .statement.big { grid-column: 1 / 8; margin-top: clamp(16px, 1.4vw, 24px); font-size: clamp(32px, 3.6vw, 68px); }
+.head { grid-column: 1 / -1; margin: 0; padding-top: clamp(28px, 2.6vw, 48px); border-top: 3px solid var(--ink); font-size: clamp(2.5rem, calc(1.25rem + 3.411vw), 5.75rem); line-height: 1.04; }
+section .statement.big { grid-column: 1 / 8; margin-top: clamp(16px, 1.4vw, 24px); font-size: clamp(2rem, calc(1rem + 2.489vw), 4.25rem); }
 section .copy.intro { grid-column: 1 / 7; margin-top: clamp(20px, 2vw, 32px); }
 .after { grid-column: 1 / -1; margin-top: 24px; }
 
 /* Inner pages: back link, a plain title set like the homepage heading, an intro */
 section.g.page-hero { padding-top: clamp(48px, 6vw, 120px); padding-bottom: clamp(40px, 4vw, 72px); }
 .page-hero .back { grid-column: 1 / -1; }
-.page-hero h1 { grid-column: 1 / 10; margin: clamp(16px, 1.6vw, 28px) 0 0; font-size: clamp(42px, 5.6vw, 108px); line-height: 1.04; }
+.page-hero h1 { grid-column: 1 / 10; margin: clamp(16px, 1.6vw, 28px) 0 0; font-size: clamp(2.625rem, calc(1.312rem + 4.142vw), 6.75rem); line-height: 1.04; }
 .page-hero .copy.intro { grid-column: 1 / 7; margin-top: clamp(20px, 2vw, 32px); }
 
 /* ---------- Buttons and links ---------- */
@@ -124,8 +124,8 @@ section.g.page-hero { padding-top: clamp(48px, 6vw, 120px); padding-bottom: clam
 .heads { padding: 10px 0 12px; border-bottom: 1px solid var(--ink); color: var(--grey); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .row { padding: clamp(16px, 1.5vw, 26px) 0; border-bottom: 1px solid var(--ink); align-items: baseline; color: var(--ink); }
 .row[hidden] { display: none; }
-.row .t { font-size: clamp(21px, 1.8vw, 34px); line-height: 1.1; letter-spacing: -.025em; padding: .06em .08em .03em; margin: 0 -.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 0% 100%; transition: background-size .45s var(--e), color .2s ease; }
-.row .sum { display: block; margin-top: 10px; max-width: 58ch; font-size: clamp(14px, 1vw, 16px); line-height: 1.45; letter-spacing: -.01em; color: var(--body); font-weight: 400; }
+.row .t { font-size: clamp(1.312rem, calc(0.656rem + 1.071vw), 2.125rem); line-height: 1.1; letter-spacing: -.025em; padding: .06em .08em .03em; margin: 0 -.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 0% 100%; transition: background-size .45s var(--e), color .2s ease; }
+.row .sum { display: block; margin-top: 10px; max-width: 58ch; font-size: clamp(0.875rem, calc(0.438rem + 0.514vw), 1rem); line-height: 1.45; letter-spacing: -.01em; color: var(--body); font-weight: 400; }
 .row .m { font: 500 13px/1.35 var(--mono); letter-spacing: .01em; color: var(--grey); }
 .row :is(.m, .sum, .p-b, .p-a) { transition: color .15s ease; }
 @media (hover: hover) {
@@ -139,7 +139,7 @@ section.g.page-hero { padding-top: clamp(48px, 6vw, 120px); padding-bottom: clam
 .row .c-y { color: var(--ink); }
 .cols-3 .c-t { grid-column: 1 / 9; } .cols-3 .c-r { grid-column: 9 / 12; }
 /* PhD links: title, a sentence, an arrow */
-.p-t { grid-column: 1 / 4; } .p-b { grid-column: 4 / 11; color: var(--body); font-weight: 400; font-size: clamp(14px, 1vw, 17px); } .p-a { grid-column: 12 / 13; text-align: right; font-size: clamp(21px, 1.8vw, 34px); line-height: 1; }
+.p-t { grid-column: 1 / 4; } .p-b { grid-column: 4 / 11; color: var(--body); font-weight: 400; font-size: clamp(0.875rem, calc(0.438rem + 0.514vw), 1.062rem); } .p-a { grid-column: 12 / 13; text-align: right; font-size: clamp(1.312rem, calc(0.656rem + 1.071vw), 2.125rem); line-height: 1; }
 
 /* Thumbnail that follows the cursor over a list */
 .pop { position: fixed; left: 0; top: 0; z-index: 30; width: clamp(240px, 22vw, 360px); aspect-ratio: 16 / 10; overflow: hidden; border: var(--rw) solid var(--ink); background: var(--hl-bg); box-shadow: 8px 8px 0 var(--ink); pointer-events: none; opacity: 0; transition: opacity .15s ease; }
@@ -156,7 +156,7 @@ section.g.page-hero { padding-top: clamp(48px, 6vw, 120px); padding-bottom: clam
 .mk .img img.dk { display: none; mix-blend-mode: screen; }
 :root[data-theme='dark'] .mk .img img.lt { display: none; }
 :root[data-theme='dark'] .mk .img img.dk { display: block; }
-.mk h3 { margin: 16px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 1.5vw, 26px); line-height: 1.15; letter-spacing: -.025em; }
+.mk h3 { margin: 16px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.25rem, calc(0.625rem + 0.806vw), 1.625rem); line-height: 1.15; letter-spacing: -.025em; }
 .mk .copy { margin-top: 8px; font-size: 15px; }
 
 /* ---------- Footer ---------- */
