@@ -111,9 +111,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   /* The rules under the cases, and under Thesis and Publications, run only as wide as the widest item */
   #work :global(.rows), #research .rows { width: fit-content; max-width: 100%; }
 
-  /* Spacing in steps of 8. Sections: the same space above and below each (--sec), and what follows each
-     statement starts --follow below it. Both step down on smaller screens (see the media queries) */
-  :global(:root) { --sec: 96px; --follow: 40px; }
+  /* Sections: the same space above and below each (--sec), and what follows each statement starts --follow
+     below it. Both come from global.css and step down on smaller screens */
   section.g { padding-top: var(--sec); padding-bottom: var(--sec); }
   :global(section.g.contact-block) { padding-top: var(--sec); }
 
@@ -134,9 +133,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   .method { flex: 1 1 calc(25% - 24px); min-width: 220px; padding-bottom: 40px; }
   .m-list { margin-top: 16px; font: 500 12px/1.55 var(--mono); letter-spacing: .01em; color: var(--grey); }
 
-  @media (max-width: 1000px) { :global(:root) { --sec: 72px; --follow: 32px; } }
   @media (max-width: 760px) {
-    :global(:root) { --sec: 48px; --follow: 24px; }
     .hero { padding-top: 16px; padding-bottom: 24px; }
     .fig-slot { margin-bottom: 16px; }
     .hero h1 { font-size: clamp(2.25rem, calc(1.312rem + 4.142vw), 3rem); }

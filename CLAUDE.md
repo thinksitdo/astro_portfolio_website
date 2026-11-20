@@ -15,6 +15,9 @@ tracking), not Inter Tight; headings that were serif stay serif:
   sit in one centred 720px column (`--read`), text left-aligned; images and the next-case row use the full
   width.
 - The image lightbox keeps its small grid (prev, image, next); Scott chose to leave it.
+- Spacing is always a multiple of 8 (4px only for optical nudges inside small chips). Use the tokens in
+  `global.css` (`--margin`, `--gap`, `--sec`, `--follow`, `--block`, `--hero-top`, `--row-pad`, `--hdr-pad`),
+  which step down at 1200, 1000 and 760px. No vw/vh clamps or em values for spacing.
 - Lists (Cases, Publications, Academic & Artistic, Thesis related projects): no columns or headings; title
   (Newsreader 600), summary (grey, 500), one details line joined with " · ". Filters just above the list, no rule above
   it. The Cases page has no intro: filters sit close under the title.

@@ -55,17 +55,17 @@ const FORMSPREE = 'https://formspree.io/f/xvkaarey';
 
 <style>
   /* The form: ink edged with a hard shadow, mono labels, square fields */
-  .c-form, .c-done { max-width: 720px; margin-top: clamp(32px, 3vw, 56px); margin-right: 8px; padding: clamp(20px, 2.4vw, 40px); border: var(--rw) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: var(--bg); }
+  .c-form, .c-done { max-width: 720px; margin-top: calc(var(--follow) + 8px); margin-right: 8px; padding: var(--follow); border: var(--rw) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: var(--bg); }
   .c-form[hidden], .c-done[hidden] { display: none; }
   .c-done:focus { outline: none; }
-  .field + .field { margin-top: 28px; }
+  .field + .field { margin-top: 32px; }
   .field label { display: block; margin-bottom: 8px; }
-  input, textarea { display: block; width: 100%; min-height: 52px; padding: 14px 16px; border: var(--rw) solid var(--ink); border-radius: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.4 var(--sans); }
+  input, textarea { display: block; width: 100%; min-height: 52px; padding: 16px; border: var(--rw) solid var(--ink); border-radius: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.4 var(--sans); }
   textarea { resize: vertical; }
   input:focus-visible, textarea:focus-visible { outline: 3px solid var(--hl-bg); outline-offset: 0; }
   input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: var(--hl-ink); }
-  .send { margin-top: 32px; height: 52px; padding: 0 22px; }
-  .c-error { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; padding: 14px 16px; border: var(--rw) solid var(--ink); background: var(--hl-bg); color: var(--hl-ink); font-size: 1rem; line-height: 1.45; }
+  .send { margin-top: 32px; height: 52px; padding: 0 24px; }
+  .c-error { display: flex; gap: 8px; align-items: flex-start; margin: 16px 0 0; padding: 16px; border: var(--rw) solid var(--ink); background: var(--hl-bg); color: var(--hl-ink); font-size: 1rem; line-height: 1.45; }
   .c-error[hidden] { display: none; }
   .c-error :global(a) { color: inherit; font-weight: 600; border-bottom: 1px solid currentColor; }
   .bang { font: 700 15px var(--mono); }

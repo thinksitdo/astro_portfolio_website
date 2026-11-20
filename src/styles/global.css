@@ -21,11 +21,18 @@
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 
   --rw: 2px;                                 /* rules, borders, buttons */
-  --margin: clamp(16px, 4vw, 80px);          /* page margin */
-  --gap: clamp(12px, 1.25vw, 24px);          /* gutter between two things side by side */
+  /* Spacing, all in steps of 8. Each value steps down at 1200px, 1000px and 760px (see the end of the file) */
+  --margin: 80px;                            /* page margin */
+  --gap: 24px;                               /* gutter between two things side by side */
+  --sec: 96px;                               /* space around a homepage section; other pages use twice this below a section */
+  --follow: 40px;                            /* from a heading or statement to what follows it */
+  --block: 72px;                             /* from an intro to a list, or a title to its facts */
+  --hero-top: 120px;                         /* above the back link on inner pages */
+  --row-pad: 24px;                           /* above and below each list item */
+  --hdr-pad: 24px;                           /* above and below the header's buttons */
   --max: 1120px;                             /* the page column */
   --read: 720px;                             /* the reading column on case pages */
-  --hdr: calc(44px + 2 * clamp(14px, 1.6vw, 24px));   /* the header's height */
+  --hdr: calc(44px + 2 * var(--hdr-pad));   /* the header's height */
   --d-a: clamp(72px, 8.6vw, 168px);          /* the figure's circle at the top of the homepage */
   --e: cubic-bezier(.65, 0, .25, 1);
   color-scheme: light;
@@ -56,11 +63,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 [tabindex='-1']:focus { outline: none; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 10px 14px; background: var(--ink); color: var(--bg); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 8px 16px; background: var(--ink); color: var(--bg); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .skip-link:focus { top: 16px; }
 
 /* A visible marker for copy or content Scott still has to supply */
-.todo { display: inline-block; padding: 0 6px; border: 1px dashed currentColor; font: 600 .8em var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.todo { display: inline-block; padding: 0 8px; border: 1px dashed currentColor; font: 600 .8em var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 
 /* ---------- Layout: no grids ----------
    Every page is one plain centred column, 1120px at most; things stack, with flex where they sit in a row.
@@ -80,22 +87,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .js .hl.sweep:not(.on) { background-size: 0% 100%; color: inherit; }
 
 /* ---------- Sections ---------- */
-section.g { padding-bottom: clamp(96px, 10vw, 184px); }
+section.g { padding-bottom: calc(var(--sec) * 2); }
 /* Every section opens the same way: a heavy rule, the section's name, then a statement with one marked phrase */
-.head { margin: 0; padding-top: clamp(28px, 2.6vw, 48px); border-top: 3px solid var(--ink); font-size: clamp(2.5rem, calc(1.25rem + 3.411vw), 5.75rem); line-height: 1.04; }
-section .statement.big { max-width: 15em; margin-top: clamp(16px, 1.4vw, 24px); font-size: clamp(2rem, calc(1rem + 2.489vw), 4.25rem); }
-section .copy.intro { max-width: 34em; margin-top: clamp(20px, 2vw, 32px); }
+.head { margin: 0; padding-top: var(--follow); border-top: 3px solid var(--ink); font-size: clamp(2.5rem, calc(1.25rem + 3.411vw), 5.75rem); line-height: 1.04; }
+section .statement.big { max-width: 15em; margin-top: 24px; font-size: clamp(2rem, calc(1rem + 2.489vw), 4.25rem); }
+section .copy.intro { max-width: 34em; margin-top: 24px; }
 .after { display: flex; width: fit-content; margin-top: 24px; }
 
 /* Inner pages: back link, a plain title set like the homepage heading, an intro */
-section.g.page-hero { padding-top: clamp(48px, 6vw, 120px); padding-bottom: clamp(40px, 4vw, 72px); }
-.page-hero h1 { max-width: 12em; margin: clamp(16px, 1.6vw, 28px) 0 0; font-size: clamp(2.625rem, calc(1.312rem + 4.142vw), 6.75rem); line-height: 1.04; }
-.page-hero .copy.intro { max-width: 34em; margin-top: clamp(20px, 2vw, 32px); }
+section.g.page-hero { padding-top: var(--hero-top); padding-bottom: var(--block); }
+.page-hero h1 { max-width: 12em; margin: 24px 0 0; font-size: clamp(2.625rem, calc(1.312rem + 4.142vw), 6.75rem); line-height: 1.04; }
+.page-hero .copy.intro { max-width: 34em; margin-top: 24px; }
 
 /* ---------- Buttons and links ---------- */
 .btn svg, .slink svg, .burger svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
 /* Square, ink edged; lift with a hard shadow, press flat */
-.btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border: var(--rw) solid var(--ink); background: var(--ink); color: var(--bg); font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background-color .15s, color .15s; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: var(--rw) solid var(--ink); background: var(--ink); color: var(--bg); font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background-color .15s, color .15s; }
 .btn svg { width: 15px; height: 15px; transition: transform .2s var(--e); }
 .btn svg.plane { width: 16px; height: 16px; stroke-width: 1.3; stroke-linejoin: miter; }
 .btn:hover, .burger:hover { background: var(--hl-bg); color: var(--hl-ink); transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--ink); }
@@ -108,7 +115,7 @@ section.g.page-hero { padding-top: clamp(48px, 6vw, 120px); padding-bottom: clam
 .btn:hover svg.down { transform: translateY(3px); }
 
 /* Text link: label and arrow, the marker sweeps in on hover */
-.slink { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.slink { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .slink .hl { padding: .4em .55em .35em; margin: 0 -.55em; background-size: 0% 100%; color: inherit; }
 .slink:hover .hl, .slink:focus-visible .hl { background-size: 100% 100%; color: var(--hl-ink); }
 .slink svg { width: 15px; height: 15px; transition: transform .25s var(--e); }
@@ -121,14 +128,14 @@ section.g.page-hero { padding-top: clamp(48px, 6vw, 120px); padding-bottom: clam
 .burger.close svg { width: 14px; height: 14px; }
 
 /* Filter chips */
-.chip { padding: 8px 12px; border: var(--rw) solid var(--ink); background: none; color: var(--ink); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; transition: background-color .15s, color .15s; }
+.chip { padding: 8px 16px; border: var(--rw) solid var(--ink); background: none; color: var(--ink); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; transition: background-color .15s, color .15s; }
 .chip:hover { background: var(--hl-bg); color: var(--hl-ink); }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 
 /* ---------- Rows: cases, publications, projects, the PhD links ----------
    No columns and no column headings: each item is its title, the summary under it, then one line of details */
-.rows { margin-top: clamp(40px, 4vw, 72px); }
-.row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(18px, 1.6vw, 28px) 0; border-bottom: 1px solid var(--ink); color: var(--ink); }
+.rows { margin-top: var(--block); }
+.row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: var(--row-pad) 0; border-bottom: 1px solid var(--ink); color: var(--ink); }
 .row[hidden] { display: none; }
 .row .t { font-size: clamp(1.312rem, calc(0.656rem + 1.071vw), 2.125rem); line-height: 1.1; letter-spacing: -.02em; font-family: var(--serif); font-weight: 600; font-variation-settings: 'opsz' 72; padding: .06em .08em .03em; margin: 0 -.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 0% 100%; transition: background-size .45s var(--e), color .2s ease; }
 .row .sum { max-width: 58ch; font-size: clamp(1rem, calc(0.9rem + .15vw), 1.0625rem); line-height: 1.5; color: var(--grey); font-weight: 500; }
@@ -160,13 +167,15 @@ section.g.page-hero { padding-top: clamp(48px, 6vw, 120px); padding-bottom: clam
 .mk .copy { margin-top: 8px; font-size: 1rem; }
 
 /* ---------- Footer ---------- */
-.site-footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 20px 0 32px; border-top: var(--rw) solid var(--ink); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.site-footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 24px; padding: 24px 0 32px; border-top: var(--rw) solid var(--ink); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .f-link { border-bottom: 1px solid currentColor; }
 .f-link:hover { background: var(--hl-bg); color: var(--hl-ink); border-color: transparent; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1200px) { :root { --margin: 40px; } }
+@media (max-width: 1000px) { :root { --gap: 16px; --sec: 72px; --follow: 32px; --block: 56px; --hero-top: 80px; } }
 @media (max-width: 760px) {
-  :root { --d-a: 92px; }
+  :root { --d-a: 92px; --margin: 16px; --sec: 48px; --follow: 24px; --block: 40px; --hero-top: 48px; --row-pad: 16px; --hdr-pad: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
