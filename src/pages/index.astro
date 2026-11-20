@@ -123,8 +123,10 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
 
   /* In short: the statement, the facts stacked under it, then CV available on request */
   .facts { max-width: 480px; margin: var(--follow) 0 0; }
-  .facts { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .facts div { padding: 16px 0; }
+  .facts div:first-child { padding-top: 0; }
+  .facts div:last-child { padding-bottom: 0; }
+  .facts div + div { border-top: 1px solid var(--ink); }
   .facts dt { color: var(--grey); }
   .facts dd { margin: 8px 0 0; font-size: clamp(1rem, calc(0.5rem + 0.594vw), 1.188rem); line-height: 1.4; }
 
