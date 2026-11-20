@@ -20,7 +20,8 @@ tracking), not Inter Tight; headings that were serif stay serif:
   it. The Cases page has no intro: filters sit close under the title.
 - Case categories: Strategy, UX & Product, Research, Brand, one per case, in that order.
 - Homepage: the hero fills the screen under the header; under the heading, the strap ("Just because we work
-  in tech…") and two links, Get in touch and My work.
+  in tech…"), then two buttons: Get in touch (the filled button, with the paper plane) and My work (the same
+  button in outline). The header has no Get in touch.
 
 ## Redesign (branch `redesign`)
 
