@@ -14,7 +14,8 @@ const FEATURED = [
   'musiciansfirst-connecting-musicians-fixers-and-bookers',
 ];
 const allCases = await getCases();
-const homeCases = FEATURED.map((id) => allCases.find((c) => c.id === id)).filter((c) => c !== undefined);
+// The homepage shows the first four; the rest are on the Cases page
+const homeCases = FEATURED.map((id) => allCases.find((c) => c.id === id)).filter((c) => c !== undefined).slice(0, 4);
 
 // How I work: four groups of methods, each with one of Scott's diagrams (light and dark versions)
 const methods = [
@@ -55,13 +56,13 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
       <div><dt class="label">Specialisms</dt><dd>UX Research &amp; Design<br />Product Design and Strategy<br />Human–AI Decision-Making<br />Soma Design</dd></div>
       <div><dt class="label">Location</dt><dd>London, UK · Remote</dd></div>
     </dl>
-    <a class="slink after" href="/contact/"><span class="hl">CV available on request</span><Fragment set:html={arrow} /></a>
+    <a class="btn btn-o after" href="/contact/">CV available on request<Fragment set:html={arrow} /></a>
   </section>
 
   <section class="g" id="work">
     <h2 class="statement big">Current projects focus on human + AI decision-making</h2>
     <RowList rows={caseRows(homeCases, 'client-year')} headings={['Project', 'Category', 'Client', 'Year']} />
-    <a class="slink after" href="/cases/"><span class="hl">See all cases</span><Fragment set:html={arrow} /></a>
+    <a class="btn btn-o after" href="/cases/">See all cases<Fragment set:html={arrow} /></a>
   </section>
 
   <section class="g" id="research">
