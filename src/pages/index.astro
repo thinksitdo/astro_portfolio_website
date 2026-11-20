@@ -98,42 +98,46 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
 
   /* Hero: fills the screen under the header. The figure's slot, the heading, the strap, two links */
   .hero { min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); display: flex; flex-direction: column; justify-content: center; padding-top: 24px; padding-bottom: 48px; }
-  .fig-slot { flex: 0 0 auto; width: var(--d-a); height: var(--d-a); margin-bottom: clamp(20px, 2.4vw, 44px); }
+  .fig-slot { flex: 0 0 auto; width: var(--d-a); height: var(--d-a); margin-bottom: 40px; }
   .hero h1 { max-width: 12em; margin: 0; font-size: clamp(2.625rem, calc(1.312rem + 4.142vw), 6.75rem); line-height: 1.04; }
   .glyph { display: inline-block; width: .46em; height: .46em; margin-left: .1em; vertical-align: .04em; }
   .glyph * { fill: var(--ink); }
-  .lede { max-width: 36em; margin-top: clamp(24px, 2.6vw, 40px); font-size: clamp(1.0625rem, calc(0.75rem + 0.5vw), 1.3125rem); line-height: 1.65; font-weight: 400; color: var(--body); }
+  .lede { max-width: 36em; margin-top: 40px; font-size: clamp(1.0625rem, calc(0.75rem + 0.5vw), 1.3125rem); line-height: 1.65; font-weight: 400; color: var(--body); }
   .lede b { font-weight: 600; color: var(--ink); }
-  .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: clamp(24px, 2.4vw, 36px); }
+  .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
 
   /* Cases: the details line under each case in the sans, not mono */
   #work :global(.row .m) { font: 400 15px/1.4 var(--sans); letter-spacing: 0; }
   /* The rules under the cases, and under Thesis and Publications, run only as wide as the widest item */
   #work :global(.rows), #research .rows { width: fit-content; max-width: 100%; }
 
-  /* Sections: the same space above and below each, up to 92px */
-  section.g { padding-top: clamp(48px, 6.4vw, 92px); padding-bottom: clamp(48px, 6.4vw, 92px); }
-  :global(section.g.contact-block) { padding-top: clamp(48px, 6.4vw, 92px); }
+  /* Spacing in steps of 8. Sections: the same space above and below each (--sec), and what follows each
+     statement starts --follow below it. Both step down on smaller screens (see the media queries) */
+  :global(:root) { --sec: 96px; --follow: 40px; }
+  section.g { padding-top: var(--sec); padding-bottom: var(--sec); }
+  :global(section.g.contact-block) { padding-top: var(--sec); }
 
   /* Section statements are the headings now. What follows each one (the facts, the cases, Thesis and
      Publications) starts the same distance below it */
   h2.statement.big { margin-top: 0; margin-bottom: 0; }
-  #work :global(.rows), #research .rows { margin-top: clamp(28px, 2.6vw, 44px); }
+  #work :global(.rows), #research .rows { margin-top: var(--follow); }
 
   /* In short: the statement, the facts stacked under it, then CV available on request */
-  .facts { max-width: 480px; margin: clamp(28px, 2.6vw, 44px) 0 0; }
+  .facts { max-width: 480px; margin: var(--follow) 0 0; }
   .facts { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .facts div { padding: 12px 0; }
+  .facts div { padding: 16px 0; }
   .facts dt { color: var(--grey); }
-  .facts dd { margin: 4px 0 0; font-size: clamp(1rem, calc(0.5rem + 0.594vw), 1.188rem); line-height: 1.4; }
+  .facts dd { margin: 8px 0 0; font-size: clamp(1rem, calc(0.5rem + 0.594vw), 1.188rem); line-height: 1.4; }
 
   /* How I work: four cards that wrap, four across on a wide screen, two, then one */
-  .methods { display: flex; flex-wrap: wrap; gap: 0 var(--gap); margin-top: clamp(40px, 4vw, 72px); }
-  .method { flex: 1 1 calc(25% - var(--gap)); min-width: 220px; padding-bottom: 40px; }
-  .m-list { margin-top: 12px; font: 500 12px/1.55 var(--mono); letter-spacing: .01em; color: var(--grey); }
+  .methods { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 72px; }
+  .method { flex: 1 1 calc(25% - 24px); min-width: 220px; padding-bottom: 40px; }
+  .m-list { margin-top: 16px; font: 500 12px/1.55 var(--mono); letter-spacing: .01em; color: var(--grey); }
 
+  @media (max-width: 1000px) { :global(:root) { --sec: 72px; --follow: 32px; } }
   @media (max-width: 760px) {
-    .hero { padding-top: 12px; padding-bottom: 24px; }
+    :global(:root) { --sec: 48px; --follow: 24px; }
+    .hero { padding-top: 16px; padding-bottom: 24px; }
     .fig-slot { margin-bottom: 16px; }
     .hero h1 { font-size: clamp(2.25rem, calc(1.312rem + 4.142vw), 3rem); }
     .lede { margin-top: 16px; font-size: 1rem; }
