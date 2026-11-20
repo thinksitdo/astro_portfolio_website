@@ -1,5 +1,6 @@
 ---
-// Top of the Cases, Publications and Academic & Artistic pages: back link, title, intro (slot)
+// Top of the Cases, Publications and Academic & Artistic pages: back link, title, intro (slot).
+// With no intro (the Cases page), the filters sit close under the title
 import BackLink from './BackLink.astro';
 interface Props {
   title: string;
@@ -7,9 +8,14 @@ interface Props {
   size?: 'xl' | 'lg';
 }
 const { title } = Astro.props;
+const intro = Astro.slots.has('default');
 ---
-<section class="g page-hero">
+<section class:list={['g', 'page-hero', { bare: !intro }]}>
   <BackLink href="/">Back to home</BackLink>
   <h1 class="statement">{title}</h1>
-  <p class="copy intro"><slot /></p>
+  {intro && <p class="copy intro"><slot /></p>}
 </section>
+
+<style>
+  section.g.page-hero.bare { padding-bottom: 20px; }
+</style>

@@ -2,7 +2,7 @@
 title: "Contours: Strategic Pivot to AI Research Platform"
 kind: case
 type: full
-categories: ["Product Strategy"]
+categories: ["Strategy"]
 client: "KiteEdge Ltd"
 role: "CPO/CXO"
 activities: "Product Strategy & Leadership, UX & Product Design, Research"

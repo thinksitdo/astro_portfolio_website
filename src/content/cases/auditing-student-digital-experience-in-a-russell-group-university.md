@@ -2,7 +2,7 @@
 title: "Russell Group: Understanding student experience across the university"
 kind: case
 type: protected
-categories: ["UX Research"]
+categories: ["Research"]
 client: "Russell Group university, via Precedent"
 role: "UX Lead"
 activities: "Workshop facilitation, experience mapping, remote usability testing, research playback"

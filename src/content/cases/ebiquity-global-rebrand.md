@@ -2,7 +2,7 @@
 title: "Ebiquity: Global Rebrand for Media Consultancy"
 kind: case
 type: full
-categories: ["Branding"]
+categories: ["Brand"]
 client: "Ebiquity"
 role: "Head of Design"
 activities: "Brand and Communication Design"

@@ -2,11 +2,11 @@
 title: "NGO: Mapping Digital Relationships"
 kind: case
 type: protected
-categories: ["Service Design", "UX Research"]
+categories: ["Research"]
 client: "Global NGO"
 role: "UX Lead"
 activities: "Discovery research, workshop facilitation, experience mapping"
-year: “2019”
+year: "2019"
 legacyUrl: "https://scottrobinson.co.uk/project/sustainable-fishing-ngo-mapping-digital-relationships/"
 order: 1
 task: "Discovery and experience mapping for an international sustainable fishing NGO, exploring how digital services and data could better support its relationships with stakeholders."

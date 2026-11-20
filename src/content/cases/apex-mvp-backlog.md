@@ -2,7 +2,7 @@
 title: "Apex: re-focusing an MVP backlog on user needs"
 kind: case
 type: protected
-categories: ["UX Strategy"]
+categories: ["Strategy"]
 client: "KiteEdge"
 role: "UX consultant, then the only UX resource on the MVP"
 activities: "UX strategy, backlog validation, user interviews, personas and journey maps, rapid prototyping, composable search design"

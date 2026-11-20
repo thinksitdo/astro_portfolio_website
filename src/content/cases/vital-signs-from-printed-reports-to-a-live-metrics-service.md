@@ -2,7 +2,7 @@
 title: "Vital Signs: from printed reports to a live metrics service"
 kind: case
 type: lite   # full | lite | protected  (TODO confirm)
-categories: ["Product Design"]
+categories: ["UX & Product"]
 client: "Ebiquity for Direct Line Group"
 role: "Head of Design"
 activities: "Workshop facilitation, UX/UI design"

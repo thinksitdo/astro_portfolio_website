@@ -8,9 +8,7 @@ import { caseFilters, caseRows, getCases } from '../../lib/content';
 const cases = await getCases();
 ---
 <BaseLayout title="Cases" description="TODO" bodyFont="inter">
-  <ListHero title="Cases">
-    Some projects link to a fuller case study. The password is on my CV, or <a href="/contact/">contact me</a> for access.
-  </ListHero>
+  <ListHero title="Cases" />
   <section class="g list">
     <RowList
       rows={caseRows(cases, 'client-year')}

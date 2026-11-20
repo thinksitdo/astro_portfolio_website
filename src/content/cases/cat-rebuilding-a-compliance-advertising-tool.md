@@ -2,7 +2,7 @@
 title: "CAT: rebuilding a compliance advertising tool"
 kind: case
 type: lite   # full | lite | protected  (TODO confirm)
-categories: ["Product Design"]
+categories: ["UX & Product"]
 client: "Ebiquity for Microsoft"
 role: "Head of Design"
 activities: "UX Design"

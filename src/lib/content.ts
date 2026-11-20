@@ -44,8 +44,13 @@ const listSummary = (own: string | undefined, fallback: string) => (own && !isTo
 
 const thumbSrc = (entry: Case | Project | Publication) => resolveImageSrc(entry.filePath, entry.data.thumbnail, THUMB_WIDTH);
 
-/** Category filters for a set of cases: All, then each category in order of first appearance */
-export const caseFilters = (cases: Case[]) => ['All', ...new Set(cases.flatMap((c) => c.data.categories))];
+/** Category filters for a set of cases: All, then the categories in a set order. Any category
+ *  not in the list follows, in order of first appearance */
+const CATEGORY_ORDER = ['Strategy', 'UX & Product', 'Research', 'Brand'];
+export const caseFilters = (cases: Case[]) => {
+  const used = new Set(cases.flatMap((c) => c.data.categories));
+  return ['All', ...CATEGORY_ORDER.filter((c) => used.has(c)), ...[...used].filter((c) => !CATEGORY_ORDER.includes(c))];
+};
 
 /** Rows for case lists. The homepage shows year and reading time; the Cases page shows client and year. */
 export function caseRows(cases: Case[], fourth: 'year-read' | 'client-year') {

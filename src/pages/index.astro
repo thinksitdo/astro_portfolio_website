@@ -38,7 +38,11 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   <div class="g hero">
     <div class="fig-slot" aria-hidden="true"></div>
     <h1 class="statement">People don’t interact with technology. They <span class="hl">encounter it</span> as part of their <em>lived experience</em><svg class="glyph" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"></circle><path d="M9 0h2v6H9zM9 14h2v6H9zM0 9h6v2H0zM14 9h6v2h-6zM2.9 4.3l1.4-1.4 4.2 4.2-1.4 1.4zM11.5 12.9l1.4-1.4 4.2 4.2-1.4 1.4zM15.7 2.9l1.4 1.4-4.2 4.2-1.4-1.4zM7.1 11.5l1.4 1.4-4.2 4.2-1.4-1.4z"></path></svg></h1>
-    <p class="lede">I’m Dr Scott Robinson. I research those encounters and use what I learn to design better products.</p>
+    <p class="lede">Just because we work in tech doesn’t mean it’s all clean code and processes. I’m <b>Dr Scott Robinson</b>, a hands-on research and design leader who focuses on the messy encounters that bring products into people’s lives. Most recently doing this at <b>KiteEdge</b> for AI in regulated industries.</p>
+    <div class="cta">
+      <a class="slink" href="/contact/"><span class="hl">Get in touch</span><Fragment set:html={arrow} /></a>
+      <a class="slink" href="#work"><span class="hl">My work</span><Fragment set:html={arrow} /></a>
+    </div>
   </div>
 
   <section class="g in-short" id="about">
@@ -64,9 +68,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
     <h2 class="head statement">PhD in Design</h2>
     <p class="statement big">Encounters are my <span class="hl">contribution to design research</span></p>
     <p class="copy intro">Alongside my commercial work I collaborate with practitioners from disciplines such as theatre and climbing to explore what their ways of working can teach us about design. I write about how understanding design activities as encounters might change the way we understand embodied experience. I share what I learn through publications and conferences.</p>
-    <div class="rows hov sub">
+    <div class="rows hov">
       {research.map((r) => (
-        <a class="row sub" href={r.href}><span class="p-t"><span class="t">{r.title}</span></span><span class="p-b">{r.body}</span><span class="p-a" aria-hidden="true">→</span></a>
+        <a class="row" href={r.href}><span class="t">{r.title}</span><span class="sum">{r.body}</span></a>
       ))}
     </div>
   </section>
@@ -91,33 +95,35 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
 </BaseLayout>
 
 <style>
-  /* Hero: the figure's slot, the heading, the line under it */
-  .hero { padding-top: clamp(20px, 2.2vw, 40px); padding-bottom: clamp(80px, 9vw, 170px); }
-  .fig-slot { grid-column: 1 / -1; height: var(--d-a); margin-bottom: clamp(20px, 2.4vw, 44px); }
-  .hero h1 { grid-column: 1 / 10; margin: 0; font-size: clamp(2.625rem, calc(1.312rem + 4.142vw), 6.75rem); line-height: 1.04; }
+  /* One centred column, no grid. */
+
+  /* Hero: fills the screen under the header. The figure's slot, the heading, the strap, two links */
+  .hero { min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); display: flex; flex-direction: column; justify-content: center; padding-top: 24px; padding-bottom: 48px; }
+  .fig-slot { flex: 0 0 auto; width: var(--d-a); height: var(--d-a); margin-bottom: clamp(20px, 2.4vw, 44px); }
+  .hero h1 { max-width: 12em; margin: 0; font-size: clamp(2.625rem, calc(1.312rem + 4.142vw), 6.75rem); line-height: 1.04; }
   .glyph { display: inline-block; width: .46em; height: .46em; margin-left: .1em; vertical-align: .04em; }
   .glyph * { fill: var(--ink); }
-  .lede { grid-column: 1 / 6; margin-top: clamp(28px, 3vw, 48px); font-size: clamp(1.125rem, calc(0.562rem + 0.775vw), 1.5rem); line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
+  .lede { max-width: 36em; margin-top: clamp(24px, 2.6vw, 40px); font-size: clamp(1.0625rem, calc(0.75rem + 0.5vw), 1.3125rem); line-height: 1.5; font-weight: 400; letter-spacing: -.012em; color: var(--body); }
+  .lede b { font-weight: 600; color: var(--ink); }
+  .cta { display: flex; flex-wrap: wrap; gap: 16px clamp(28px, 3vw, 56px); margin-top: clamp(24px, 2.4vw, 36px); }
 
-  /* In short: statement left, facts on the right */
-  .facts { grid-column: 9 / -1; grid-row: 2 / span 3; align-self: start; margin: clamp(16px, 1.4vw, 24px) 0 0; }
-  .facts div { padding: 12px 0; border-top: 1px solid var(--ink); }
-  .facts div:last-child { border-bottom: 1px solid var(--ink); }
+  /* In short: the statement, then the facts under it */
+  .facts { display: flex; flex-wrap: wrap; gap: 0 var(--gap); max-width: 720px; margin: clamp(28px, 2.6vw, 44px) 0 0; }
+  .facts div { flex: 1 1 240px; padding: 12px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .facts dt { color: var(--grey); }
   .facts dd { margin: 4px 0 0; font-size: clamp(1rem, calc(0.5rem + 0.594vw), 1.188rem); line-height: 1.4; letter-spacing: -.015em; }
 
-  /* How I work: four cards that line up row by row (images, titles, lines and methods) */
-  .methods { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(40px, 4vw, 72px); }
-  .method { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding-bottom: 40px; }
-  .method > * { align-self: start; }
+  /* How I work: four cards that wrap, four across on a wide screen, two, then one */
+  .methods { display: flex; flex-wrap: wrap; gap: 0 var(--gap); margin-top: clamp(40px, 4vw, 72px); }
+  .method { flex: 1 1 calc(25% - var(--gap)); min-width: 220px; padding-bottom: 40px; }
   .m-list { margin-top: 12px; font: 500 12px/1.55 var(--mono); letter-spacing: .01em; color: var(--grey); }
 
-  @media (max-width: 1000px) { .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    .hero h1, .lede { grid-column: 1 / -1; }
-    .fig-slot { margin-bottom: 20px; }
-    .facts { grid-column: 1 / -1; grid-row: auto; }
-    .methods { grid-template-columns: minmax(0, 1fr); }
-    .method { padding-bottom: 32px; }
+    .hero { padding-top: 12px; padding-bottom: 24px; }
+    .fig-slot { margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(2.25rem, calc(1.312rem + 4.142vw), 3rem); }
+    .lede { margin-top: 16px; font-size: 1rem; }
+    .cta { margin-top: 16px; }
+    .method { flex-basis: 100%; padding-bottom: 32px; }
   }
 </style>

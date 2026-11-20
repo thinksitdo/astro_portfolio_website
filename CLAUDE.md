@@ -3,6 +3,21 @@
 This repository rebuilds Scott Robinson's portfolio (currently WordPress) as an Astro site.
 The visual design is settled. Your job is to implement it faithfully, not to redesign it.
 
+## Editorial Minimal (branch `editorial-minimal`)
+
+The editorial redesign's styling (Newsreader, marker, mono labels, ink rules) with the minimal build's layout:
+- No grids: every page is one plain centred column (`.g`, 1120px at most), flex where things sit in a row.
+  The only grid left is two images side by side in a case write-up.
+- Case pages: back link, title, intro, details, password box and write-up in one centred 720px column
+  (`--read`), text left-aligned; images and the next-case row use the full width. Details (Client, Role,
+  Category, Task; no Activities) are label and value rows under the intro.
+- Lists (Cases, Publications, Academic & Artistic, Thesis related projects): no columns or headings; title
+  (700), summary (grey, 500), one details line joined with " · ". Filters just above the list, no rule above
+  it. The Cases page has no intro: filters sit close under the title.
+- Case categories: Strategy, UX & Product, Research, Brand, one per case, in that order.
+- Homepage: the hero fills the screen under the header; under the heading, the strap ("Just because we work
+  in tech…") and two links, Get in touch and My work.
+
 ## Redesign (branch `redesign`)
 
 The site has been redesigned in an editorial language, and this supersedes the brutalist design

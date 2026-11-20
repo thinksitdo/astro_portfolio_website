@@ -30,11 +30,11 @@ interface Props {
   fourthUpper?: boolean;
 }
 const { rows, filters = [], headings, filterLabel = 'Filter', thumbPlaceholders = true } = Astro.props;
-const three = headings.length === 3;
-const [hT, hR, hC, hY] = three ? [headings[0], headings[1], '', headings[2]] : headings;
-const cell = (v: string) => (isTodo(v) ? 'TODO' : v);
+// No columns: each row is its title, the summary under it, then one line of details (category or type,
+// client or role, year). The headings prop is kept for the call sites but no longer shown
+const parts = (r: Row) => [r.col3, ...r.col4].filter((v) => v && !isTodo(v));
 ---
-<div class:list={['row-list', 'sub', { 'cols-3': three }]} data-row-list data-thumb-placeholders={thumbPlaceholders ? 'true' : 'false'}>
+<div class="row-list" data-row-list data-thumb-placeholders={thumbPlaceholders ? 'true' : 'false'}>
   {filters.length > 0 && (
     <div class="filters" role="group" aria-label={filterLabel}>
       {filters.map((f, i) => (
@@ -42,28 +42,21 @@ const cell = (v: string) => (isTodo(v) ? 'TODO' : v);
       ))}
     </div>
   )}
-  <div class="rows hov sub">
-    <div class="heads sub" aria-hidden="true">
-      <span class="c-t">{hT}</span><span class="c-r">{hR}</span>{!three && <span class="c-c">{hC}</span>}<span class="c-y">{hY}</span>
-    </div>
-    {rows.map((r) => {
-      const year = r.col4[r.col4.length - 1] ?? '';
-      const third = r.col4.length > 1 ? r.col4.slice(0, -1).join(' · ') : '';
-      return (
-        <a class="row sub" href={r.href} data-tags={JSON.stringify(r.tags)} data-thumb={r.thumbnail ?? ''} data-title={r.title}>
-          <span class="c-t"><span class="t">{r.title}</span>{r.summary && <span class="sum">{r.summary}</span>}</span>
-          <span class="c-r m">{r.col3}</span>
-          {!three && <span class="c-c m">{cell(third)}</span>}
-          <span class="c-y m">{isTodo(year) ? <span class="todo">TODO</span> : year}</span>
-        </a>
-      );
-    })}
+  <div class="rows hov">
+    {rows.map((r) => (
+      <a class="row" href={r.href} data-tags={JSON.stringify(r.tags)} data-thumb={r.thumbnail ?? ''} data-title={r.title}>
+        <span class="t">{r.title}</span>
+        {r.summary && <span class="sum">{r.summary}</span>}
+        <span class="m">{parts(r).join(' · ')}{r.col4.some(isTodo) && <> <span class="todo">TODO</span></>}</span>
+      </a>
+    ))}
   </div>
   <div class="pop" aria-hidden="true"><img alt="" hidden /><span class="pop-text" hidden></span></div>
 </div>
 
 <style>
-  .filters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(24px, 2.4vw, 40px); }
+  /* The filters sit just above the list */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
   .filters + .rows { margin-top: 0; }
 </style>
 

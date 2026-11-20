@@ -1,23 +1,24 @@
 ---
 // Sticky header: London clock, light and dark switch, Get in touch, menu button.
 // The stepping figure (a link home) lives here too. On the homepage it starts large in the slot above
-// the heading (.fig-slot) and, as the page scrolls, shrinks and moves up into the header's first column.
+// the heading (.fig-slot) and, as the page scrolls, shrinks and moves up into the header's left edge.
 // On other pages it sits there from the start.
 import ThemeSwitch from './ThemeSwitch.astro';
 ---
-<header class="g top" id="top">
-  <div class="r">
+<header class="top" id="top">
+  <div class="g bar"><div class="r">
     <span class="clock label" aria-label="Time in London">London <span data-time>--:--</span></span>
     <ThemeSwitch />
     <a class="btn talk" href="/contact/">Get in touch<svg class="plane" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.5 1.5 1.5 7l5 2.5 2.5 5 5.5-13zM6.5 9.5l8-8"></path></svg></a>
     <button class="burger menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 20 10" aria-hidden="true"><path d="M1 1h18M1 9h12"></path></svg></button>
-  </div>
+  </div></div>
 </header>
 <a class="fig" href="/" aria-label="Home"><i></i></a>
 
 <style>
-  .top { position: sticky; top: 0; z-index: 40; padding-top: clamp(14px, 1.6vw, 24px); padding-bottom: clamp(14px, 1.6vw, 24px); align-items: center; background: var(--bg); }
-  .r { grid-column: 4 / -1; grid-row: 1; display: flex; justify-content: flex-end; align-items: center; gap: clamp(12px, 2vw, 32px); }
+  /* The bar runs the full width; its content sits in the centred column */
+  .top { position: sticky; top: 0; z-index: 40; padding-top: clamp(14px, 1.6vw, 24px); padding-bottom: clamp(14px, 1.6vw, 24px); background: var(--bg); }
+  .r { display: flex; justify-content: flex-end; align-items: center; gap: clamp(12px, 2vw, 32px); }
   .clock { white-space: nowrap; }
   .clock::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: var(--ink); vertical-align: 1px; }
 
@@ -32,7 +33,7 @@ import ThemeSwitch from './ThemeSwitch.astro';
   /* The clock gives way below 1000px; the switch moves into the menu on phones */
   @media (max-width: 1000px) { .clock { display: none; } }
   @media (max-width: 760px) {
-    .r { grid-column: 2 / -1; gap: 10px; }
+    .r { gap: 10px; }
     .r :global(.tsw) { display: none; }
   }
 </style>
@@ -61,16 +62,17 @@ import ThemeSwitch from './ThemeSwitch.astro';
     fig.addEventListener('mouseleave', () => { clearInterval(timer); timer = 0; });
   }
 
-  // Two stages: large in the homepage slot, docked in the header's first column once scrolled
+  // Two stages: large in the homepage slot, docked at the header's left edge once scrolled
   const slot = document.querySelector<HTMLElement>('.fig-slot');
   const phone = matchMedia('(max-width: 760px)');
   const ease = (t: number) => t * t * (3 - 2 * t);
   const place = () => {
     const d = fig.offsetWidth;
-    const hr = header.getBoundingClientRect();
+    const bar = header.querySelector<HTMLElement>('.bar')!;
+    const hr = bar.getBoundingClientRect();
     const b = burger.getBoundingClientRect();
     const dd = phone.matches ? 40 : 48;
-    const dock = { x: hr.left + parseFloat(getComputedStyle(header).paddingLeft), y: b.top + (b.height - dd) / 2 };
+    const dock = { x: hr.left + parseFloat(getComputedStyle(bar).paddingLeft), y: b.top + (b.height - dd) / 2 };
     let x = dock.x, y = dock.y, size = dd;
     if (slot) {
       const r = slot.getBoundingClientRect();

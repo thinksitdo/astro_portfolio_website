@@ -2,7 +2,7 @@
 title: "MusiciansFirst: connecting musicians, fixers and bookers."
 kind: case
 type: lite   # full | lite | protected  (TODO confirm)
-categories: ["Branding"]
+categories: ["Brand"]
 client: "MusiciansFirst"
 role: "Product Designer"
 activities: "Brand, Website"

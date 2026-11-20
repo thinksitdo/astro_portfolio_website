@@ -19,10 +19,10 @@ const current = Astro.url.pathname;
   </div>
 
   <nav aria-label="Main" class="g menu-nav">
-    <ol class="sub">
+    <ol>
       {items.map((item, i) => (
-        <li class="sub">
-          <a class="sub" href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+        <li>
+          <a class="mi" href={item.href} aria-current={item.href === current ? 'page' : undefined}>
             <span class="mi-n">{String(i + 1).padStart(2, '0')}</span>
             <span class="mi-t statement"><span class="mk-hl">{item.label}</span></span>
             <span class="mi-a" aria-hidden="true">→</span>
@@ -49,28 +49,28 @@ const current = Astro.url.pathname;
   @keyframes menu-in { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .menu[open] { animation: none; } }
   .menu-top { padding-top: clamp(14px, 1.6vw, 24px); padding-bottom: clamp(14px, 1.6vw, 24px); }
-  .menu-top .close { grid-column: -2 / -1; justify-self: end; }
+  .menu-top { display: flex; justify-content: flex-end; }
 
-  .menu-nav { flex: 1 1 auto; align-content: center; padding-top: 16px; padding-bottom: 16px; }
+  .menu-nav { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding-top: 16px; padding-bottom: 16px; }
   ol { margin: 0; padding: 0; list-style: none; }
   li { border-top: 1px solid var(--ink); }
   li:last-child { border-bottom: 1px solid var(--ink); }
-  a.sub { align-items: baseline; padding: clamp(8px, 1.3vh, 18px) 0; color: var(--ink); }
-  a.sub:focus-visible { outline: none; }
-  .mi-n { grid-column: 1 / 2; font: 600 12px var(--mono); letter-spacing: .04em; color: var(--grey); }
-  .mi-t { grid-column: 2 / 11; font-size: clamp(1.875rem, min(calc(.9rem + 3.8vw), 7vh), 4.75rem); line-height: 1.08; }
+  /* Each item in a row: number, name, arrow */
+  a.mi { display: flex; align-items: baseline; gap: var(--gap); padding: clamp(8px, 1.3vh, 18px) 0; color: var(--ink); }
+  a.mi:focus-visible { outline: none; }
+  .mi-n { flex: 0 0 48px; font: 600 12px var(--mono); letter-spacing: .04em; color: var(--grey); }
+  .mi-t { flex: 1 1 auto; min-width: 0; font-size: clamp(1.875rem, min(calc(.9rem + 3.8vw), 7vh), 4.75rem); line-height: 1.08; }
   /* The marker sweeps in behind the item under the cursor, and marks the current page */
   .mk-hl { padding: .09em .08em .05em; margin: 0 -.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 0% 100%; transition: background-size .45s var(--e), color .2s ease; }
   a:hover .mk-hl, a:focus-visible .mk-hl, a[aria-current] .mk-hl { background-size: 100% 100%; color: var(--hl-ink); }
-  .mi-a { grid-column: 12 / 13; justify-self: end; font: 500 20px var(--mono); color: var(--hl-ink); opacity: 0; transform: translateX(-14px); transition: opacity .2s ease, transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+  .mi-a { margin-left: auto; font: 500 20px var(--mono); color: var(--hl-ink); opacity: 0; transform: translateX(-14px); transition: opacity .2s ease, transform .35s cubic-bezier(.3, 1.5, .5, 1); }
   a:hover .mi-a, a:focus-visible .mi-a { opacity: 1; transform: none; }
 
-  .menu-foot > div { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 28px; }
+  .menu-foot > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 28px; }
   .menu-foot a:hover { color: var(--hl-ink); }
 
   @media (max-width: 760px) {
     .mi-n, .mi-a { display: none; }
-    .mi-t { grid-column: 1 / -1; }
   }
   @media (prefers-reduced-motion: reduce) { .mk-hl, .mi-a { transition: none; } }
 

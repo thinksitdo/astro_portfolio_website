@@ -2,7 +2,7 @@
 title: "Designing for trust in AI answers"
 kind: case
 type: protected
-categories: ["Product Design"]
+categories: ["UX & Product"]
 client: "KiteEdge (Contours)"
 role: "CPO/CXO; lead designer"
 activities: "Product design, prompt engineering, React prototyping"

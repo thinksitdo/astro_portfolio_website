@@ -2,7 +2,7 @@
 title: "Optix: Online platform for Media Efficiency KPI Benchmarking"
 kind: case
 type: lite   # full | lite | protected  (TODO confirm)
-categories: ["Service Design", "UX Design"]
+categories: ["UX & Product"]
 client: "Ebiquity"
 role: "Head of Design"
 activities: "UX Design, Service Design"
