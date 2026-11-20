@@ -111,8 +111,14 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   /* The rules under the cases, and under Thesis and Publications, run only as wide as the widest item */
   #work :global(.rows), #research .rows { width: fit-content; max-width: 100%; }
 
-  /* Section statements are the headings now */
-  h2.statement.big { margin-bottom: 0; }
+  /* Sections: the same space above and below each, up to 92px */
+  section.g { padding-top: clamp(48px, 6.4vw, 92px); padding-bottom: clamp(48px, 6.4vw, 92px); }
+  :global(section.g.contact-block) { padding-top: clamp(48px, 6.4vw, 92px); }
+
+  /* Section statements are the headings now. What follows each one (the facts, the cases, Thesis and
+     Publications) starts the same distance below it */
+  h2.statement.big { margin-top: 0; margin-bottom: 0; }
+  #work :global(.rows), #research .rows { margin-top: clamp(28px, 2.6vw, 44px); }
 
   /* In short: the statement, the facts stacked under it, then CV available on request */
   .facts { max-width: 480px; margin: clamp(28px, 2.6vw, 44px) 0 0; }
