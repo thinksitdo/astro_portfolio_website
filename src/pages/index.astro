@@ -29,6 +29,9 @@ const research = [
   { title: 'Publications', href: '/publications/', body: 'Read my research published by Bloomsbury, Taylor & Francis and Goldsmiths.' },
 ];
 
+// How I work is hidden for now; set this to true to bring it back
+const SHOW_HOW = false;
+
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg>';
 ---
 <BaseLayout
@@ -46,28 +49,23 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   </div>
 
   <section class="g in-short" id="about">
-    <h2 class="head statement">In short</h2>
-    <p class="statement big">Designer, researcher and product strategist with 20+ years’ experience and a practice-based PhD.</p>
-    <p class="copy intro">I help organisations understand people and products, find where meaningful change is possible, and turn that into product vision, strategy and features. Most recently, I spent seven years at an AI fintech startup, where I led research, product strategy and UX for a research platform used by investment professionals in a heavily regulated industry.</p>
-    <a class="slink after" href="/contact/"><span class="hl">CV available on request</span><Fragment set:html={arrow} /></a>
+    <!-- Each section opens with its statement, set as the section's heading -->
+    <h2 class="statement big">Designer, researcher and product strategist with 20+ years’ experience and a practice-based PhD.</h2>
     <dl class="facts">
       <div><dt class="label">Specialisms</dt><dd>UX Research &amp; Design<br />Product Design and Strategy<br />Human–AI Decision-Making<br />Soma Design</dd></div>
       <div><dt class="label">Location</dt><dd>London, UK · Remote</dd></div>
     </dl>
+    <a class="slink after" href="/contact/"><span class="hl">CV available on request</span><Fragment set:html={arrow} /></a>
   </section>
 
   <section class="g" id="work">
-    <h2 class="head statement">Cases</h2>
-    <p class="statement big">Currently focused on human + AI decision-making</p>
-    <p class="copy intro">My recent work explores how people work with increasingly capable AI and how they interrogate evidence, establish trust and retain judgement and accountability.</p>
+    <h2 class="statement big">Current projects focus on human + AI decision-making</h2>
     <RowList rows={caseRows(homeCases, 'client-year')} headings={['Project', 'Category', 'Client', 'Year']} />
     <a class="slink after" href="/cases/"><span class="hl">See all cases</span><Fragment set:html={arrow} /></a>
   </section>
 
   <section class="g" id="research">
-    <h2 class="head statement">PhD in Design</h2>
-    <p class="statement big">Encounters are my contribution to design research</p>
-    <p class="copy intro">Alongside my commercial work I collaborate with practitioners from disciplines such as theatre and climbing to explore what their ways of working can teach us about design. I write about how understanding design activities as encounters might change the way we understand embodied experience. I share what I learn through publications and conferences.</p>
+    <h2 class="statement big">Encounters are my contribution to design research</h2>
     <div class="rows hov">
       {research.map((r) => (
         <a class="row" href={r.href}><span class="t">{r.title}</span><span class="sum">{r.body}</span></a>
@@ -75,7 +73,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
     </div>
   </section>
 
-  <section class="g" id="how">
+  {SHOW_HOW && <section class="g" id="how">
     <h2 class="head statement">How I work</h2>
     <p class="statement big">Every design method is a chance for encounters to generate knowledge.</p>
     <p class="copy intro">I don’t begin with a particular design method. I begin by asking what we need to understand.</p>
@@ -89,7 +87,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
         </article>
       ))}
     </div>
-  </section>
+  </section>}
 
   <ContactBlock />
 </BaseLayout>
@@ -109,10 +107,17 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
 
   /* Cases: the details line under each case in the sans, not mono */
   #work :global(.row .m) { font: 400 15px/1.4 var(--sans); letter-spacing: 0; }
+  #work :global(.row .t) { font-weight: 600; }
+  /* The rules under the cases, and under Thesis and Publications, run only as wide as the widest item */
+  #work :global(.rows), #research .rows { width: fit-content; max-width: 100%; }
 
-  /* In short: the statement, then the facts under it */
-  .facts { display: flex; flex-wrap: wrap; gap: 0 var(--gap); max-width: 720px; margin: clamp(28px, 2.6vw, 44px) 0 0; }
-  .facts div { flex: 1 1 240px; padding: 12px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  /* Section statements are the headings now */
+  h2.statement.big { margin-bottom: 0; }
+
+  /* In short: the statement, the facts stacked under it, then CV available on request */
+  .facts { max-width: 480px; margin: clamp(28px, 2.6vw, 44px) 0 0; }
+  .facts div { padding: 12px 0; border-top: 1px solid var(--ink); }
+  .facts div:last-child { border-bottom: 1px solid var(--ink); }
   .facts dt { color: var(--grey); }
   .facts dd { margin: 4px 0 0; font-size: clamp(1rem, calc(0.5rem + 0.594vw), 1.188rem); line-height: 1.4; }
 
