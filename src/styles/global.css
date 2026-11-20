@@ -138,7 +138,7 @@ section.g.page-hero { padding-top: var(--hero-top); padding-bottom: var(--block)
 .row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: var(--row-pad) 0; border-bottom: 1px solid var(--ink); color: var(--ink); }
 .row[hidden] { display: none; }
 .row .t { font-size: clamp(1.312rem, calc(0.656rem + 1.071vw), 2.125rem); line-height: 1.1; letter-spacing: -.02em; font-family: var(--serif); font-weight: 600; font-variation-settings: 'opsz' 72; padding: .06em .08em .03em; margin: 0 -.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 0% 100%; transition: background-size .45s var(--e), color .2s ease; }
-.row .sum { max-width: 58ch; font-size: clamp(1rem, calc(0.9rem + .15vw), 1.0625rem); line-height: 1.5; color: var(--grey); font-weight: 500; }
+.row .sum { max-width: 58ch; font-size: clamp(1rem, calc(0.9rem + .15vw), 1.0625rem); line-height: 1.5; color: var(--grey); font-weight: 400; }
 .row .m { font: 500 13px/1.35 var(--mono); letter-spacing: .01em; color: var(--grey); }
 .row :is(.m, .sum) { transition: color .15s ease; }
 @media (hover: hover) {
