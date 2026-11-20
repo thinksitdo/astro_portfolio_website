@@ -107,6 +107,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   .lede b { font-weight: 600; color: var(--ink); }
   .cta { display: flex; flex-wrap: wrap; gap: 16px clamp(28px, 3vw, 56px); margin-top: clamp(24px, 2.4vw, 36px); }
 
+  /* Cases: the details line under each case in the sans, not mono */
+  #work :global(.row .m) { font: 400 15px/1.4 var(--sans); letter-spacing: 0; }
+
   /* In short: the statement, then the facts under it */
   .facts { display: flex; flex-wrap: wrap; gap: 0 var(--gap); max-width: 720px; margin: clamp(28px, 2.6vw, 44px) 0 0; }
   .facts div { flex: 1 1 240px; padding: 12px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
