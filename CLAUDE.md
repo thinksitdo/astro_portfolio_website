@@ -16,7 +16,7 @@ tracking), not Inter Tight; headings that were serif stay serif:
   width.
 - The image lightbox keeps its small grid (prev, image, next); Scott chose to leave it.
 - Lists (Cases, Publications, Academic & Artistic, Thesis related projects): no columns or headings; title
-  (Newsreader 400), summary (grey, 500), one details line joined with " · ". Filters just above the list, no rule above
+  (Newsreader 600), summary (grey, 500), one details line joined with " · ". Filters just above the list, no rule above
   it. The Cases page has no intro: filters sit close under the title.
 - Case categories: Strategy, UX & Product, Research, Brand, one per case, in that order.
 - Homepage: the hero fills the screen under the header; under the heading, the strap ("Just because we work
