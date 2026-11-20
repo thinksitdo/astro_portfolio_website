@@ -120,6 +120,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
      Publications) starts the same distance below it */
   h2.statement.big { margin-top: 0; margin-bottom: 0; }
   #work :global(.rows), #research .rows { margin-top: var(--follow); }
+  /* The first item has no padding above it, so its title sits the same distance under the statement as Specialisms */
+  #work :global(.row:first-child), #research .row:first-child { padding-top: 0; }
 
   /* In short: the statement, the facts stacked under it, then CV available on request */
   .facts { max-width: 480px; margin: var(--follow) 0 0; }
