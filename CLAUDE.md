@@ -5,7 +5,9 @@ The visual design is settled. Your job is to implement it faithfully, not to red
 
 ## Editorial Minimal (branch `editorial-minimal`)
 
-The editorial redesign's styling (Newsreader, marker, mono labels, ink rules) with the minimal build's layout:
+The editorial redesign's styling (Newsreader headings, marker, mono labels, ink rules) with the minimal build's layout.
+The sans is Inter as in the minimal build (400–700 and italic; body 400, copy at line height 1.65, no tightened
+tracking), not Inter Tight; headings that were serif stay serif:
 - No grids: every page is one plain centred column (`.g`, 1120px at most), flex where things sit in a row.
   The only grid left is two images side by side in a case write-up.
 - Case pages: the top is as the editorial build had it (wide title, intro on the left, details stacked on
