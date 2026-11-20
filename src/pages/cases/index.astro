@@ -9,7 +9,7 @@ const cases = await getCases();
 ---
 <BaseLayout title="Cases" description="TODO" bodyFont="inter">
   <ListHero title="Cases" />
-  <section class="g list">
+  <section class="g list case-list">
     <RowList
       rows={caseRows(cases, 'client-year')}
       filters={caseFilters(cases)}
