@@ -1,17 +1,20 @@
 ---
-// Get in touch, at the foot of every page: the section's name, then the contact form and LinkedIn
+// Get in touch, at the foot of every page: the title (the same size as the homepage section titles, its
+// last word in italic pink), then the contact form and LinkedIn as small underlined links
 ---
 <section class="g contact-block" id="contact" aria-label="Get in touch">
-  <h2 class="head statement">Get in touch</h2>
-  <nav class="c-links" aria-label="Get in touch">
-    <a class="slink" href="/contact/"><span class="hl">Contact form</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
-    <a class="slink" href="https://www.linkedin.com/in/drscottrobinson/" rel="external"><span class="hl">LinkedIn</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"></path></svg></a>
+  <h2 class="statement big">Get in <em>touch</em></h2>
+  <nav class="c-links label" aria-label="Get in touch">
+    <a href="/contact/">Contact form →</a>
+    <a href="https://www.linkedin.com/in/drscottrobinson/" rel="external">LinkedIn ↗</a>
   </nav>
 </section>
 
 <style>
-  /* The footer follows straight on: a short gap and no rule between them */
-  section.g.contact-block { padding-bottom: var(--follow); }
-  :global(body:has(.contact-block) .site-footer > div) { border-top: 0; padding-top: 0; }
-  .c-links { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: var(--follow); }
+  section.g.contact-block { padding-bottom: var(--sec); }
+  .contact-block h2.statement.big { margin: 0; }
+  .contact-block h2 em { color: var(--hl-ink); }
+  .c-links { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: var(--follow); }
+  .c-links a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .c-links a:hover { color: var(--hl-ink); }
 </style>

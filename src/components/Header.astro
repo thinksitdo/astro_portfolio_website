@@ -1,25 +1,42 @@
 ---
-// Sticky header: London clock, light and dark switch, menu button.
-// The stepping figure (a link home) lives here too. On the homepage it starts large in the slot above
-// the heading (.fig-slot) and, as the page scrolls, shrinks and moves up into the header's left edge.
-// On other pages it sits there from the start.
+// Sticky header: the name (the stepping figure docks just left of it) and the main links; on phones the
+// links give way to the menu button. The light and dark switch is its own thing, fixed to the right edge.
+// The stepping figure (a link home) starts large in the homepage slot (.fig-slot) and, as the page scrolls,
+// shrinks and moves up into the header's left edge. On other pages it sits there from the start.
 import ThemeSwitch from './ThemeSwitch.astro';
+
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Cases', href: '/cases/' },
+  { label: 'Research', href: '/thesis/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Artistic', href: '/academic-artistic/' },
+  { label: 'Contact', href: '/contact/' },
+];
 ---
 <header class="top" id="top">
-  <div class="g bar"><div class="r">
-    <span class="clock label" aria-label="Time in London">London <span data-time>--:--</span></span>
-    <ThemeSwitch />
+  <div class="g bar">
+    <a class="brand statement" href="/">Scott Robinson</a>
+    <nav class="links label" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
     <button class="burger menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 20 10" aria-hidden="true"><path d="M1 1h18M1 9h12"></path></svg></button>
-  </div></div>
+  </div>
 </header>
 <a class="fig" href="/" aria-label="Home"><i></i></a>
+<ThemeSwitch />
 
 <style>
   /* The bar runs the full width; its content sits in the centred column */
   .top { position: sticky; top: 0; z-index: 40; padding-top: var(--hdr-pad); padding-bottom: var(--hdr-pad); background: var(--bg); }
-  .r { display: flex; justify-content: flex-end; align-items: center; gap: 32px; }
-  .clock { white-space: nowrap; }
-  .clock::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; background: var(--ink); vertical-align: 1px; }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 44px; }
+  /* The name leaves room on its left for the docked figure (48px, 40px on phones) */
+  .brand { padding-left: 64px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+  .links { margin-left: auto; display: flex; gap: 32px; }
+  .links a { display: flex; align-items: center; min-height: 44px; }
+  .links a:hover, .links a[aria-current] { color: var(--hl-ink); }
+  .links a[aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; }
+  .menu-open { display: none; }
 
   /* The stepping figure: 12 frames in one strip, all registered on the planted foot, which sits on the
      bottom centre of the circle. The rest of the figure may step outside it */
@@ -29,26 +46,20 @@ import ThemeSwitch from './ThemeSwitch.astro';
   .fig i { position: absolute; height: 118%; aspect-ratio: 880 / 850; top: calc(97% - 118% * 804 / 850); left: calc(50% - 118% * 329 / 850); background: url('/media/stepping-12.webp') no-repeat; background-size: 1200% 100%; background-position: calc(var(--frame, 0) * 100% / 11) 0; filter: grayscale(1) contrast(1.15); pointer-events: none; }
   .fig:focus-visible { outline-offset: 8px; border-radius: 50%; }
 
-  /* The clock gives way below 1000px; the switch moves into the menu on phones */
-  @media (max-width: 1000px) { .clock { display: none; } }
+  /* Phones: the name and the menu button */
+  @media (max-width: 1000px) { .links { gap: 24px; } }
   @media (max-width: 760px) {
-    .r { gap: 8px; }
-    .r :global(.tsw) { display: none; }
+    .brand { padding-left: 56px; font-size: 20px; }
+    .links { display: none; }
+    .menu-open { display: flex; margin-left: auto; }
   }
 </style>
 
 <script>
-  // Clock: the time in London
-  const time = document.querySelector<HTMLElement>('[data-time]');
-  const tick = () => { if (time) time.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }).format(new Date()); };
-  tick();
-  setInterval(tick, 15000);
-
   // The stepping figure. Hover plays the steps on a loop and leaves it where it stopped;
   // scrolling steps on from there, one step every 60px. Still with reduced motion
   const fig = document.querySelector<HTMLElement>('.fig')!;
   const header = document.querySelector<HTMLElement>('header.top')!;
-  const burger = header.querySelector<HTMLElement>('.menu-open')!;
   const N = 12;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frame = 0;
@@ -69,9 +80,8 @@ import ThemeSwitch from './ThemeSwitch.astro';
     const d = fig.offsetWidth;
     const bar = header.querySelector<HTMLElement>('.bar')!;
     const hr = bar.getBoundingClientRect();
-    const b = burger.getBoundingClientRect();
     const dd = phone.matches ? 40 : 48;
-    const dock = { x: hr.left + parseFloat(getComputedStyle(bar).paddingLeft), y: b.top + (b.height - dd) / 2 };
+    const dock = { x: hr.left + parseFloat(getComputedStyle(bar).paddingLeft), y: hr.top + (hr.height - dd) / 2 };   // centred on the bar, just left of the name
     let x = dock.x, y = dock.y, size = dd;
     if (slot) {
       const r = slot.getBoundingClientRect();

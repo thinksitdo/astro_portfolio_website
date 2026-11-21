@@ -1,13 +1,10 @@
 ---
-import ThemeSwitch from './ThemeSwitch.astro';
-
 const items = [
   { label: 'Home', href: '/' },
   { label: 'Cases', href: '/cases/' },
-  { label: 'Academic & Artistic', href: '/academic-artistic/' },
-  { label: 'Publications', href: '/publications/' },
-  { label: 'Thesis', href: '/thesis/' },
+  { label: 'Research', href: '/thesis/' },
   { label: 'About', href: '/about/' },
+  { label: 'Artistic', href: '/academic-artistic/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
@@ -34,7 +31,6 @@ const current = Astro.url.pathname;
   <div class="g menu-foot">
     <div class="label">
       <a href="mailto:hello@scottrobinson.co.uk" style="text-transform: none">hello@scottrobinson.co.uk</a>
-      <ThemeSwitch />
       <a href="https://www.linkedin.com/in/drscottrobinson/" rel="external">LinkedIn ↗</a>
     </div>
   </div>

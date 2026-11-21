@@ -1,21 +1,24 @@
 ---
-// Light and dark switch: two segments, ink edged, the active one filled ink and the other taking the
-// marker on hover. The theme itself is set before first paint by the inline script in BaseLayout;
-// aria-checked is corrected on load by the script below. There is one in the header and one in the
-// menu (for phones), and they stay in step.
+// Light and dark switch: plain mono text, "Light / Dark", the current mode in ink and the other in grey.
+// One on every page, fixed: turned on its side at the middle of the right edge, and along the bottom on
+// phones. The theme itself is set before first paint by the inline script in BaseLayout; aria-checked is
+// corrected on load by the script below.
 ---
-<button class="tsw" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-  <span class="t-l">Light<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></span>
-  <span class="t-d">Dark<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path></svg></span>
+<button class="tsw label" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+  <span class="t-l">Light</span><span class="t-sep" aria-hidden="true">/</span><span class="t-d">Dark</span>
 </button>
 
 <style>
-  .tsw { display: inline-flex; height: 44px; padding: 0; border: var(--rw) solid var(--ink); background: var(--bg); color: var(--ink); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-  .tsw span { display: flex; align-items: center; gap: 8px; padding: 0 16px; transition: background-color .15s, color .15s; }
-  .t-l { border-right: var(--rw) solid var(--ink); }
-  .tsw[aria-checked='false'] .t-l, .tsw[aria-checked='true'] .t-d { background: var(--ink); color: var(--bg); }
-  .tsw[aria-checked='false'] .t-d:hover, .tsw[aria-checked='true'] .t-l:hover { background: var(--hl-bg); color: var(--hl-ink); }
-  svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+  .tsw { position: fixed; z-index: 35; right: 0; top: 50%; display: flex; align-items: center; gap: 8px; padding: 16px 8px; border: 0; background: var(--bg); color: var(--grey); writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); }
+  .tsw span { transition: color .15s; }
+  .tsw[aria-checked='false'] .t-l, .tsw[aria-checked='true'] .t-d { color: var(--ink); }
+  .tsw:hover .t-l, .tsw:hover .t-d { color: var(--hl-ink); }
+  .tsw[aria-checked='false']:hover .t-l, .tsw[aria-checked='true']:hover .t-d { color: var(--ink); }
+
+  /* Phones: along the bottom, centred */
+  @media (max-width: 760px) {
+    .tsw { top: auto; bottom: 0; right: 50%; padding: 8px 16px; writing-mode: horizontal-tb; transform: translateX(50%); }
+  }
 </style>
 
 <script>

@@ -168,6 +168,7 @@ section.g.page-hero { padding-top: var(--hero-top); padding-bottom: var(--block)
 
 /* ---------- Footer ---------- */
 .site-footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 24px; padding: 24px 0 32px; border-top: var(--rw) solid var(--ink); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.f-r { display: flex; flex-wrap: wrap; gap: 16px 32px; }
 .f-link { border-bottom: 1px solid currentColor; }
 .f-link:hover { background: var(--hl-bg); color: var(--hl-ink); border-color: transparent; }
 
