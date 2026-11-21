@@ -100,7 +100,7 @@ const payload = type === 'protected' ? encryptArticle(await Astro.slots.render('
       <a class="row" href={next.href}>
         <span class="label next-label">{isTodo(next.label) ? <span class="todo">TODO</span> : next.label}</span>
         <span class="t">{next.title}</span>
-        <span class="next-arrow" aria-hidden="true">→</span>
+        <svg class="next-arrow" viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h25M19 1l7 7-7 7"></path></svg>
       </a>
     </div>
   </section>
@@ -166,9 +166,9 @@ const payload = type === 'protected' ? encryptArticle(await Astro.slots.render('
   .cs-next .rows { margin-top: 0; }
   .next-label { color: var(--grey); transition: color .15s ease; }
   .row:hover .next-label { color: var(--ink); }
-  /* The arrow sits on the right, centred on the item, and nudges forward on hover */
+  /* The arrow (an SVG, so it keeps its shape at every size) sits on the right, centred on the item, and nudges forward on hover */
   .cs-next .row { position: relative; padding-right: 64px; }
-  .next-arrow { position: absolute; right: 16px; top: 50%; translate: 0 -50%; font: 600 24px/1 var(--mono); transition: transform .25s var(--e), color .15s ease; }
+  .next-arrow { position: absolute; right: 16px; top: 50%; width: 28px; height: 16px; translate: 0 -50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; transition: transform .25s var(--e), color .15s ease; }
   .row:hover .next-arrow { transform: translateX(4px); color: var(--hl-ink); }
   :global(.cs-next + .contact-block) { padding-top: calc(var(--sec) * 4 / 3); }
 
