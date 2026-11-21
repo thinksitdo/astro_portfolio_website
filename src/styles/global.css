@@ -139,18 +139,21 @@ section.g.page-hero { padding-top: var(--hero-top); padding-bottom: var(--block)
 /* Rows that link somewhere hover like the buttons: the whole item becomes a pink box with an ink edge that
    lifts on a hard shadow and presses flat. The box reaches 16px either side of the text, so the text stays
    on the column's edge. The first item has a rule above it too, so every item starts and ends on one */
-.rows.hov .row { margin-inline: -16px; padding-inline: 16px; transition: transform .12s ease, box-shadow .12s ease, background-color .15s; }
-.rows.hov .row:first-child { border-top: 1px solid var(--ink); }
+.rows.hov .row { margin-inline: -16px; padding-inline: 15px; border: 1px solid transparent; border-bottom-color: var(--ink); transition: transform .12s ease, box-shadow .12s ease, background-color .15s; }
+.rows.hov .row:first-child { border-top-color: var(--ink); }
 .row[hidden] { display: none; }
 .row .t { font-size: clamp(1.312rem, calc(0.656rem + 1.071vw), 2.125rem); line-height: 1.1; letter-spacing: -.02em; font-family: var(--serif); font-weight: 600; font-variation-settings: 'opsz' 72; transition: color .15s ease; }
 .row .sum { max-width: 58ch; font-size: clamp(1rem, calc(0.9rem + .15vw), 1.0625rem); line-height: 1.5; color: var(--grey); font-weight: 400; }
 .row .m { font: 500 13px/1.35 var(--mono); letter-spacing: .01em; color: var(--grey); }
 .row :is(.m, .sum) { transition: color .15s ease; }
 @media (hover: hover) {
-  .rows.hov .row:hover { background: var(--hl-bg); transform: translate(-3px, -3px); box-shadow: inset 0 0 0 var(--rw) var(--ink), 4px 4px 0 var(--ink); }
+  /* The hovered item's own 1px edge plus a 1px ring makes the 2px edge all round; the rule under the item
+     above is hidden so it doesn't show past the lifted box */
+  .rows.hov .row:hover { background: var(--hl-bg); border-color: var(--ink); transform: translate(-3px, -3px); box-shadow: 0 0 0 1px var(--ink), 4px 4px 0 1px var(--ink); }
+  .rows.hov .row:has(+ .row:hover) { border-bottom-color: transparent; }
   .rows.hov .row:hover .t { color: var(--hl-ink); }
   .rows.hov .row:hover :is(.m, .sum) { color: var(--ink); }
-  .rows.hov .row:active { transform: translate(1px, 1px); box-shadow: inset 0 0 0 var(--rw) var(--ink); }
+  .rows.hov .row:active { transform: translate(1px, 1px); box-shadow: 0 0 0 1px var(--ink); }
 }
 .rows.hov .row:focus-visible { outline-offset: -2px; }
 
