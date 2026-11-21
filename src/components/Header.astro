@@ -16,7 +16,7 @@ const links = [
 ---
 <header class="top" id="top">
   <div class="g bar">
-    <a class="brand statement" href="/">Scott Robinson</a>
+    <a class="brand" href="/">Scott Robinson</a>
     <nav class="links label" aria-label="Main">
       {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>)}
     </nav>
@@ -31,7 +31,7 @@ const links = [
   .top { position: sticky; top: 0; z-index: 40; padding-top: var(--hdr-pad); padding-bottom: var(--hdr-pad); background: var(--bg); }
   .bar { display: flex; align-items: center; gap: 24px; min-height: 44px; }
   /* The name leaves room on its left for the docked figure (48px, 40px on phones) */
-  .brand { padding-left: 64px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+  .brand { padding-left: 64px; font: 700 16px/1 var(--mono); letter-spacing: -.01em; white-space: nowrap; }
   .links { margin-left: auto; display: flex; gap: 32px; }
   .links a { display: flex; align-items: center; min-height: 44px; }
   .links a:hover, .links a[aria-current] { color: var(--hl-ink); }
@@ -49,7 +49,7 @@ const links = [
   /* Phones: the name and the menu button */
   @media (max-width: 1000px) { .links { gap: 24px; } }
   @media (max-width: 760px) {
-    .brand { padding-left: 56px; font-size: 20px; }
+    .brand { padding-left: 56px; font-size: 15px; }
     .links { display: none; }
     .menu-open { display: flex; margin-left: auto; }
   }
