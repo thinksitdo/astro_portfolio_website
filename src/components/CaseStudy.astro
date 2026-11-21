@@ -95,11 +95,13 @@ const payload = type === 'protected' ? encryptArticle(await Astro.slots.render('
 
 {next && (
   <section class="g cs-next">
-    <a class="next-row" href={next.href}>
-      <span class="label next-label">{isTodo(next.label) ? <span class="todo">TODO</span> : next.label}</span>
-      <span class="statement next-title"><span>{next.title}</span></span>
-      <span class="next-arrow" aria-hidden="true">→</span>
-    </a>
+    <!-- The next case is a one-item list, so it looks and hovers like the case lists: the label above the title -->
+    <div class="rows hov">
+      <a class="row" href={next.href}>
+        <span class="label next-label">{isTodo(next.label) ? <span class="todo">TODO</span> : next.label}</span>
+        <span class="t">{next.title}</span>
+      </a>
+    </div>
   </section>
 )}
 
@@ -159,18 +161,13 @@ const payload = type === 'protected' ? encryptArticle(await Astro.slots.render('
   .article-wrap :global(.cs-cap-n) { font-weight: 600; color: var(--ink); }
 
   /* Next: one big row, the marker sweeps behind the title */
-  section.g.cs-next { padding-bottom: 0; }
-  .next-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px var(--gap); padding: 24px 0; border-top: 3px solid var(--ink); border-bottom: var(--rw) solid var(--ink); color: var(--ink); }
-  .next-label { flex: 0 0 160px; color: var(--grey); }
-  .next-title { flex: 1 1 0; min-width: 0; font-size: clamp(1.625rem, calc(0.812rem + 1.697vw), 2.75rem); line-height: 1.1; letter-spacing: -.025em; }
-  .next-title span { padding: .06em .08em .03em; margin: 0 -.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--hl-bg), var(--hl-bg)) no-repeat 0 0 / 0% 100%; transition: background-size .45s var(--e), color .2s; }
-  .next-row:hover .next-title span, .next-row:focus-visible .next-title span { background-size: 100% 100%; color: var(--hl-ink); }
-  .next-arrow { margin-left: auto; font: 600 22px var(--mono); transition: transform .25s; }
-  .next-row:hover .next-arrow { transform: translateX(4px); }
+  section.g.cs-next { padding-top: var(--sec); padding-bottom: 0; }
+  .cs-next .rows { margin-top: 0; }
+  .next-label { color: var(--grey); transition: color .15s ease; }
+  .row:hover .next-label { color: var(--ink); }
   :global(.cs-next + .contact-block) { padding-top: calc(var(--sec) * 4 / 3); }
 
   @media (max-width: 760px) {
     .cs-hero h1, .cs-intro, .cs-meta { flex-basis: 100%; max-width: none; padding-right: 0; }
-    .next-label { flex-basis: 100%; }
   }
 </style>
