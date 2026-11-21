@@ -1,7 +1,121 @@
 ---
+// About: Scott's story in three parts, then How I work (moved here from the homepage).
+// Layout as the rest of Editorial Minimal: one centred column, no grid. The top runs the full column with the
+// portrait beside the introduction; the story sits in the centred 720px reading column, as case write-ups do.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import StubPage from '../../components/StubPage.astro';
+import BackLink from '../../components/BackLink.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+
+const story = [
+  {
+    n: '01',
+    title: 'Commercial design journey',
+    paras: [
+      'My design career started in a paste-up room at a local newspaper. Long columns of text were developed onto photographic paper, cut with scalpels and pasted with hot wax onto pages laid on glass plates. It was slow, physical and occasionally bloody, and that tactile relationship with making things has never really left me.',
+      'From there I moved into digital product design, and over the following 25 years have worked with global enterprises, start-ups, universities and non-profits across research, design and product. The technologies have changed repeatedly; what has remained fairly constant is my interest in figuring out difficult things with people.',
+      'Most recently, I spent seven years at an AI fintech startup, joining as a UX consultant and growing into the leadership team. I led research, product strategy and UX for an AI research platform used by investment professionals, where every answer had to be auditable and human judgement accountable. It’s where my interest in how people work with evidence, and increasingly with AI, became the centre of my commercial work.',
+    ],
+  },
+  {
+    n: '02',
+    title: 'A confident place of not knowing',
+    paras: [
+      'Much of my work involves entering contexts I don’t already understand and working with the people who do. I’ve worked with investment professionals, researchers, developers, academics, theatre practitioners and routesetters. They bring expertise in their worlds; I bring ways of investigating, questioning, making things visible and exploring what might change.',
+      'That curiosity has taken my career in some less obvious directions. Alongside commercial design, I worked closely with theatre practitioners and musicians, documenting performances and co-running a live music night. I regularly recorded artists at Cafe Oto in Dalston, and through working with performers became increasingly interested in the body and voice as creative tools, and in what happens between people during such encounters.',
+    ],
+  },
+  {
+    n: '03',
+    title: 'Academia, take two',
+    paras: [
+      'A friend once described me as a cross-disciplinary autodidact. The label is generous, but the reality is messier. I left university without a degree, convinced academia wasn’t for me. To test that assumption, I returned as a mature student and completed an MA at Goldsmiths in 2015. In 2016 I was awarded an AHRC Design Star PhD scholarship. After pandemic and parental pauses, I completed my practice-based doctorate in 2026.',
+      'The PhD gave me the opportunity to pursue questions that had been developing alongside my commercial work: embodiment, encounters and what design can learn by working with practitioners whose knowledge is situated in the body. I worked with theatre practitioners and indoor climbing routesetters, using practice itself as a way of researching.',
+      'Those two strands of my life aren’t as separate as they might appear. Whether I’m working with a research analyst, a developer, a performer or a routesetter, I’m interested in understanding a practice from the inside, questioning what we think we know, and working with other people to find out what might be possible.',
+    ],
+  },
+];
+
+// How I work: four groups of methods, each with one of Scott's diagrams (light and dark versions)
+const methods = [
+  { title: 'Observing and interviewing', diagram: 2, body: 'Observing and interviewing people where the work happens, to see what is actually going on.', methods: 'Interviews · Observation · Contextual analysis · Data analysis' },
+  { title: 'Workshops and mapping', diagram: 1, body: 'Bringing people together in workshops, so relationships between people, processes, data and services can be seen and questioned.', methods: 'Workshops · Stakeholder engagement · Relationship mapping · Experience mapping · Synthesis' },
+  { title: 'Prototyping, lived or digital', diagram: 3, body: 'Giving an idea form, from a staged experience to working software, so it can be encountered before it is fully developed.', methods: 'Embodied ideation · Wizard of Oz · Concept development · Prototyping · AI-assisted prototyping' },
+  { title: 'Testing and evaluation', diagram: 4, body: 'Putting ideas in front of people to learn what works, what doesn’t, and what we need to learn next.', methods: 'Usability testing · Remote testing · Prototype evaluation · Iteration · Product feedback · Market evidence' },
+];
 ---
-<BaseLayout title="About" description="TODO">
-  <StubPage heading="About" note="Not yet designed. Copy and layout to come." />
+<BaseLayout
+  title="About"
+  description="From paste-up room to a practice-based doctorate in design: Scott Robinson’s story, and how he works."
+>
+  <article>
+    <section class="g page-hero about-hero">
+      <BackLink href="/">Back to home</BackLink>
+      <div class="intro-row">
+        <div class="intro-text">
+          <h1 class="statement">My <em>story</em></h1>
+          <p class="statement lede">From paste-up room to a practice-based doctorate in design.</p>
+        </div>
+        <figure class="portrait">
+          <img src="/media/scott-robinson.jpg" width="765" height="765" alt="Scott Robinson, smiling, on a pebble beach with hills behind." />
+        </figure>
+      </div>
+    </section>
+
+    <section class="g story" aria-label="My story">
+      {story.map((s) => (
+        <section class="chapter" aria-labelledby={`ch-${s.n}`}>
+          <p class="label ch-n">{s.n}</p>
+          <h2 class="statement" id={`ch-${s.n}`}>{s.title}</h2>
+          {s.paras.map((p) => <p class="copy">{p}</p>)}
+        </section>
+      ))}
+    </section>
+
+    <section class="g how" id="how" aria-labelledby="how-h">
+      <h2 class="statement big" id="how-h">How I <em>work</em></h2>
+      <p class="copy intro">Every design method is a chance for encounters to generate knowledge. I don’t begin with a particular method. I begin by asking what we need to understand.</p>
+      <div class="methods">
+        {methods.map((m) => (
+          <div class="mk method">
+            <div class="img"><img class="lt" src={`/media/research-diagrams/diagram-${m.diagram}-light.png`} alt="" loading="lazy" /><img class="dk" src={`/media/research-diagrams/diagram-${m.diagram}-dark.png`} alt="" loading="lazy" /></div>
+            <h3>{m.title}</h3>
+            <p class="copy">{m.body}</p>
+            <p class="m-list">{m.methods}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+  <ContactBlock />
 </BaseLayout>
+
+<style>
+  /* Top: back link, then the title and introduction with the portrait beside them (below them on phones) */
+  section.g.about-hero { padding-bottom: var(--sec); }
+  .intro-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--follow) var(--gap); }
+  .intro-text { flex: 1 1 480px; min-width: 0; }
+  .about-hero h1 em, .how h2 em { color: var(--hl-ink); }
+  .lede { max-width: 15em; margin-top: 24px; font-size: clamp(1.75rem, calc(1rem + 1.8vw), 3rem); line-height: 1.1; }
+  /* The portrait: square, ink edged, on a hard shadow, like the boxes and buttons */
+  .portrait { flex: 0 0 320px; margin: 0 8px 8px 0; border: var(--rw) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .portrait img { display: block; width: 100%; height: auto; }
+
+  /* Story: three chapters in the centred reading column, each opening with a rule, its number and its title */
+  section.g.story { padding-bottom: 0; }
+  .chapter { max-width: var(--read); margin-inline: auto; padding: var(--follow) 0 calc(var(--follow) + 8px); border-top: 3px solid var(--ink); }
+  .ch-n { color: var(--grey); }
+  .chapter h2 { margin: 16px 0 24px; font-size: clamp(1.75rem, calc(0.875rem + 1.628vw), 2.625rem); line-height: 1.1; }
+  .chapter .copy + .copy { margin-top: 16px; }
+
+  /* How I work: the title, a line, then four cards that wrap, four across on a wide screen, two, then one */
+  section.g.how { padding-top: var(--sec); padding-bottom: var(--sec); }
+  .how h2 { margin: 0; }
+  .methods { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: var(--block); }
+  .method { flex: 1 1 calc(25% - 24px); min-width: 220px; padding-bottom: 40px; }
+  .m-list { margin-top: 16px; font: 500 12px/1.55 var(--mono); letter-spacing: .01em; color: var(--grey); }
+
+  @media (max-width: 760px) {
+    .portrait { flex-basis: 100%; max-width: 320px; }
+    .method { flex-basis: 100%; padding-bottom: 32px; }
+  }
+</style>

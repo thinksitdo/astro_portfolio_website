@@ -17,23 +17,12 @@ const allCases = await getCases();
 // The homepage shows the first four; the rest are on the Cases page
 const homeCases = FEATURED.map((id) => allCases.find((c) => c.id === id)).filter((c) => c !== undefined).slice(0, 4);
 
-// How I work: four groups of methods, each with one of Scott's diagrams (light and dark versions)
-const methods = [
-  { title: 'Observing and interviewing', diagram: 2, body: 'Observing and interviewing people where the work happens, to see what is actually going on.', methods: 'Interviews · Observation · Contextual analysis · Data analysis' },
-  { title: 'Workshops and mapping', diagram: 1, body: 'Bringing people together in workshops, so relationships between people, processes, data and services can be seen and questioned.', methods: 'Workshops · Stakeholder engagement · Relationship mapping · Experience mapping · Synthesis' },
-  { title: 'Prototyping, lived or digital', diagram: 3, body: 'Giving an idea form, from a staged experience to working software, so it can be encountered before it is fully developed.', methods: 'Embodied ideation · Wizard of Oz · Concept development · Prototyping · AI-assisted prototyping' },
-  { title: 'Testing and evaluation', diagram: 4, body: 'Putting ideas in front of people to learn what works, what doesn’t, and what we need to learn next.', methods: 'Usability testing · Remote testing · Prototype evaluation · Iteration · Product feedback · Market evidence' },
-];
-
 // Research contribution: three publications, each with its title, a line on what it contributes, and details
 const research = [
   { title: 'Bodies (in)form: Reconceptualising Embodied Design as Encounters', href: '/thesis/', body: 'Defining encounters as a reusable strong concept for the field of embodied design.', meta: 'Doctoral thesis · Goldsmiths, University of London · 2026' },
   { title: 'Design (as) Encounters', href: '/publications/design-as-encounters-2025/', body: 'What route setting in indoor climbing reveals about designing for real bodies.', meta: 'Conference paper · Designing for Bodies, Kolding · 2025' },
   { title: 'Designing Performer Training: Digital Encounters with Things and People', href: '/publications/designing-performer-training-digital-encounters-with-things-and-people-2019/', body: 'How digital encounters can support the intimate relationships between student and teacher.', meta: 'With Göze Saner · Theatre, Dance and Performance Training · 2019' },
 ];
-
-// How I work is hidden for now; set this to true to bring it back
-const SHOW_HOW = false;
 
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg>';
 ---
@@ -67,22 +56,6 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
       ))}
     </div>
   </section>
-
-  {SHOW_HOW && <section class="g" id="how">
-    <h2 class="head statement">How I work</h2>
-    <p class="statement big">Every design method is a chance for encounters to generate knowledge.</p>
-    <p class="copy intro">I don’t begin with a particular design method. I begin by asking what we need to understand.</p>
-    <div class="methods">
-      {methods.map((m) => (
-        <article class="mk method">
-          <div class="img"><img class="lt" src={`/media/research-diagrams/diagram-${m.diagram}-light.png`} alt="" loading="lazy" /><img class="dk" src={`/media/research-diagrams/diagram-${m.diagram}-dark.png`} alt="" loading="lazy" /></div>
-          <h3>{m.title}</h3>
-          <p class="copy">{m.body}</p>
-          <p class="m-list">{m.methods}</p>
-        </article>
-      ))}
-    </div>
-  </section>}
 
   <ContactBlock />
 </BaseLayout>
@@ -119,11 +92,6 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   h2.statement.big em { color: var(--hl-ink); }
   #work :global(.rows), #research .rows { margin-top: var(--follow); }
 
-  /* How I work: four cards that wrap, four across on a wide screen, two, then one */
-  .methods { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 72px; }
-  .method { flex: 1 1 calc(25% - 24px); min-width: 220px; padding-bottom: 40px; }
-  .m-list { margin-top: 16px; font: 500 12px/1.55 var(--mono); letter-spacing: .01em; color: var(--grey); }
-
   @media (max-width: 760px) {
     .hero { padding-top: 16px; padding-bottom: 24px; }
     .fig-slot { margin-bottom: 16px; }
@@ -131,6 +99,5 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
     .lede { margin-top: 16px; font-size: 1rem; }
     .specs { margin-top: 8px; }
     .cta { margin-top: 16px; }
-    .method { flex-basis: 100%; padding-bottom: 32px; }
   }
 </style>
