@@ -91,7 +91,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   /* One centred column, no grid. */
 
   /* Hero: fills the screen under the header. The figure's slot, the heading, the strap, the specialisms line, two buttons */
-  .hero { min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); display: flex; flex-direction: column; justify-content: center; padding-top: 16px; padding-bottom: 24px; }
+  .hero { min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); display: flex; flex-direction: column; justify-content: center; padding-top: 16px; padding-bottom: 0; }
   .fig-slot { flex: 0 0 auto; width: var(--d-a); height: var(--d-a); margin-bottom: 24px; }
   .hero h1 { max-width: 12em; margin: 0; font-size: clamp(2.625rem, calc(1.312rem + 3.6vw), 6rem); line-height: 1.04; }
   .glyph { display: inline-block; width: .46em; height: .46em; margin-left: .1em; vertical-align: .04em; }
@@ -106,9 +106,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
      width of the column, as the hero does */
   #work :global(.row .m), #research .row .m { font: 400 15px/1.4 var(--sans); letter-spacing: 0; }
 
-  /* Sections: the same space above and below each (--sec), and what follows each statement starts --follow
+  /* Sections: --sec above each and nothing below, so every gap between sections is the same, and what follows each title starts --follow
      below it. Both come from global.css and step down on smaller screens */
-  section.g { padding-top: var(--sec); padding-bottom: var(--sec); }
+  section.g { padding-top: var(--sec); padding-bottom: 0; }
   :global(section.g.contact-block) { padding-top: var(--sec); }
 
   /* Section statements are the headings now. What follows each one (the facts, the cases, Thesis and
@@ -124,7 +124,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   .m-list { margin-top: 16px; font: 500 12px/1.55 var(--mono); letter-spacing: .01em; color: var(--grey); }
 
   @media (max-width: 760px) {
-    .hero { padding-top: 16px; padding-bottom: 24px; }
+    .hero { padding-top: 16px; padding-bottom: 0; }
     .fig-slot { margin-bottom: 16px; }
     .hero h1 { font-size: clamp(2.25rem, calc(1.312rem + 4.142vw), 3rem); }
     .lede { margin-top: 16px; font-size: 1rem; }
