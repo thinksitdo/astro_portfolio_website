@@ -22,7 +22,7 @@
 
   --rw: 2px;                                 /* rules, borders, buttons */
   /* Spacing, all in steps of 8. Each value steps down at 1200px, 1000px and 760px (see the end of the file) */
-  --margin: 80px;                            /* page margin */
+  --margin: 80px;                            /* page margin; never less than 24px, so the 16px bleed of the list hover box fits on phones */
   --gap: 24px;                               /* gutter between two things side by side */
   --sec: 96px;                               /* space around a homepage section; other pages use twice this below a section */
   --follow: 40px;                            /* from a heading or statement to what follows it */
@@ -185,7 +185,7 @@ section.g.page-hero { padding-top: var(--hero-top); padding-bottom: var(--block)
 @media (max-width: 1200px) { :root { --margin: 40px; } }
 @media (max-width: 1000px) { :root { --gap: 16px; --sec: 72px; --follow: 32px; --block: 56px; --hero-top: 80px; } }
 @media (max-width: 760px) {
-  :root { --d-a: 92px; --margin: 16px; --sec: 48px; --follow: 24px; --block: 40px; --hero-top: 48px; --row-pad: 16px; --hdr-pad: 16px; }
+  :root { --d-a: 92px; --margin: 24px; --sec: 48px; --follow: 24px; --block: 40px; --hero-top: 48px; --row-pad: 16px; --hdr-pad: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
