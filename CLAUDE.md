@@ -15,6 +15,8 @@ tracking), not Inter Tight; headings that were serif stay serif:
   sit in one centred 720px column (`--read`), text left-aligned; images and the next-case row use the full
   width.
 - The image lightbox keeps its small grid (prev, image, next); Scott chose to leave it.
+- Colour contrast meets WCAG AA (4.5:1 for small text) in both themes. Light: `--grey` #707070 (4.95:1),
+  `--hl-ink` #c00066 (5.1:1 on the pink marker). Check new colours before using them.
 - Spacing is always a multiple of 8 (4px only for optical nudges inside small chips). Use the tokens in
   `global.css` (`--margin`, `--gap`, `--sec`, `--follow`, `--block`, `--hero-top`, `--row-pad`, `--hdr-pad`),
   which step down at 1200, 1000 and 760px. No vw/vh clamps or em values for spacing.

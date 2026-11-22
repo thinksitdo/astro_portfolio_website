@@ -11,9 +11,9 @@
   --bg: #fff;
   --ink: #111;
   --body: #4a4a4a;
-  --grey: #8a8a8a;
+  --grey: #707070;      /* 4.95:1 on white, so small grey text passes WCAG AA */
   --hl-bg: #ffe3f1;     /* the marker */
-  --hl-ink: #d4006f;    /* text on the marker */
+  --hl-ink: #c00066;    /* text on the marker: 5.1:1 on it, 6.1:1 on white */
   --fig-bg: #ffe3f1;    /* the figure's circle */
 
   --serif: 'Newsreader', Georgia, serif;
