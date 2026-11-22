@@ -1,29 +1,26 @@
 ---
-// Research: what Scott's research is about, a short summary of the thesis (the full abstract and chapter outline
-// stay on /thesis/), the research projects behind it, and the publications. Combines the old site's Research
-// page with the thesis page. Layout as the homepage: sections with a serif title, lists without columns.
+// Research: a short top (title, what the research is, its areas, three actions), then the research projects and
+// the publications, so both lists start near the top of the page. The thesis is the first publication; its
+// abstract, chapter outline and facts are on /thesis/.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackLink from '../../components/BackLink.astro';
 import RowList from '../../components/RowList.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
-import Details from '../../components/Details.astro';
 import { getProjects, getPublications, projectRows, publicationRows } from '../../lib/content';
 
 const THESIS_DOWNLOAD = 'https://research.gold.ac.uk/id/eprint/40427/';
+const THESIS_ID = 'bodies-inform-reconceptualising-embodied-design-as-encounters-2026';
 
-// The three research projects, in the order the old Research page showed them
-const PROJECTS = ['stepping-with-theatre-practitioners', 'climbing-with-routesetters', 'in-search-of-the-blue-danube'];
-const allProjects = await getProjects();
-const projects = PROJECTS.map((id) => allProjects.find((p) => p.id === id)).filter((p) => p !== undefined);
+// Every academic project, in Scott's order
+const projects = (await getProjects()).filter((p) => p.data.kind === 'academic');
+
+// Publications with the thesis first, linking to the Thesis page (which has its own download)
 const pubs = await getPublications();
+const ordered = [...pubs.filter((p) => p.id === THESIS_ID), ...pubs.filter((p) => p.id !== THESIS_ID)];
+const pubRows = publicationRows(ordered).map((r, i) => (ordered[i].id === THESIS_ID ? { ...r, href: '/thesis/' } : r));
 
 const areas = ['Practice-as-research', 'Embodied design', 'Somatic practice', 'Product design', 'Experience design', 'UX', 'Theatre', 'Performance', 'Sound', 'Walking-as-research', 'Routesetting', 'Climbing'];
-const facts = [
-  { label: 'Degree', value: 'Practice-based PhD in Design' },
-  { label: 'Institution', value: 'Goldsmiths, University of London' },
-  { label: 'Funding', value: 'AHRC Design Star' },
-  { label: 'Completed', value: 'April 2026' },
-];
+const arrowDown = '<svg class="down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M4 9l4 4 4-4"></path></svg>';
 ---
 <BaseLayout
   title="Research"
@@ -34,59 +31,40 @@ const facts = [
       <BackLink href="/">Back to home</BackLink>
       <p class="label kicker">Academic research</p>
       <h1 class="statement">Intercorporeal <em>encounters</em> as sites for design research</h1>
-      <p class="copy intro">My research asks what design can learn by working with practitioners whose knowledge lives in the body. Working alongside performer trainers and indoor climbing routesetters, I propose <em>encounters</em> as a strong concept for embodied design: sites of practice shaped in, through and alongside the bodies of designers and participants.</p>
+      <p class="copy intro"><em>What does it mean to become an embodied designer, or to be an embodied designer in a continual state of becoming?</em> My practice-based PhD draws on feminist post-phenomenology, particularly the work of Gail Weiss and Sara Ahmed, to re-envision design activities as <em>encounters</em>: intercorporeal sites of practice, constituted socially, culturally, spatially and temporally in, through and alongside the bodies taking part. It tests the idea through practice with performer trainers and with indoor climbing routesetters.</p>
       <p class="areas">{areas.join(' · ')}</p>
-    </section>
-
-    <section class="g r-sec thesis" aria-labelledby="thesis-h">
-      <h2 class="statement big" id="thesis-h">The <em>thesis</em></h2>
-      <h3 class="statement th-title">Bodies (in)form: Reconceptualising Embodied Design as Intercorporeal Encounters</h3>
-      <!-- As the top of a case page: the summary on the left, the details stacked on the right -->
-      <div class="th-row">
-        <p class="copy summary"><em>What does it mean to become an embodied designer, or to be an embodied designer in a continual state of becoming?</em> Drawing on feminist post-phenomenology, particularly the work of Gail Weiss and Sara Ahmed, the thesis re-envisions design activities as <em>encounters</em>: intercorporeal sites of practice, constituted socially, culturally, spatially and temporally in, through and alongside the bodies taking part. It tests the idea through two practice projects, with performer trainers and with routesetters at Mile End Wall.</p>
-        <Details rows={facts} class="th-details" />
-      </div>
-      <figure class="cover"><img src="/media/thesis-cover-spread.jpg" width="2500" height="1154" loading="lazy" alt="The thesis Bodies (in)form, its black cover beside an open spread from Chapter 3 showing the public installation at Goldsmiths" /></figure>
       <div class="cta">
-        <a class="btn" href={THESIS_DOWNLOAD} rel="external">Download thesis<svg class="down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"></path></svg></a>
-        <a class="btn btn-o" href="/thesis/">Abstract and chapter outline<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+        <a class="btn" href={THESIS_DOWNLOAD} rel="external">Download thesis<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"></path></svg></a>
+        <a class="btn btn-o" href="#projects">Projects<Fragment set:html={arrowDown} /></a>
+        <a class="btn btn-o" href="#publications">Publications<Fragment set:html={arrowDown} /></a>
       </div>
     </section>
 
-    <section class="g r-sec" aria-labelledby="projects-h">
+    <section class="g r-sec" id="projects" aria-labelledby="projects-h">
       <h2 class="statement big" id="projects-h">Research <em>projects</em></h2>
       <RowList rows={projectRows(projects)} headings={['Project', 'Type', 'Details', 'Year']} />
     </section>
 
-    <section class="g r-sec" aria-labelledby="pubs-h">
+    <section class="g r-sec" id="publications" aria-labelledby="pubs-h">
       <h2 class="statement big" id="pubs-h"><em>Publications</em></h2>
-      <RowList rows={publicationRows(pubs)} headings={['Publication', 'Type', 'Year']} thumbPlaceholders={false} />
+      <RowList rows={pubRows} headings={['Publication', 'Type', 'Year']} thumbPlaceholders={false} />
     </section>
   </article>
   <ContactBlock />
 </BaseLayout>
 
 <style>
-  /* Top: back link, a small label, the title, what the research is about, then its areas in small grey text */
+  /* Top: back link, a small label, the title, the research in a paragraph, its areas, then three actions */
   section.g.r-hero { padding-bottom: 24px; }
   .kicker { margin-top: var(--follow); color: var(--grey); }
   .r-hero h1 { max-width: 14em; margin-top: 16px; }
   .r-hero h1 em, .r-sec h2 em { color: var(--hl-ink); }
+  .r-hero .intro em { color: var(--ink); }
   .areas { max-width: 56em; margin-top: 24px; font: 500 13px/1.6 var(--mono); letter-spacing: .01em; color: var(--grey); }
+  .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
 
-  /* Sections as on the homepage: --sec above, 24px below, the title then what follows --follow under it */
+  /* Sections as on the homepage: --sec above, 24px below, the list --follow under the title */
   section.g.r-sec { padding-top: var(--sec); padding-bottom: 24px; }
   .r-sec h2.statement.big { margin: 0; }
   .r-sec :global(.rows) { margin-top: var(--follow); }
-
-  /* The thesis: its title, the facts in a row, a short summary, the cover and two buttons */
-  .th-title { max-width: 24em; margin: var(--follow) 0 0; font-size: clamp(1.5rem, calc(1rem + 1.2vw), 2.25rem); line-height: 1.15; }
-  .th-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--follow) var(--gap); margin-top: var(--follow); }
-  .summary { flex: 0 0 calc(50% - var(--gap) / 2); }
-  .th-row :global(.th-details) { flex: 0 0 calc(41.667% - var(--gap) * 7 / 12); }
-  @media (max-width: 760px) { .summary, .th-row :global(.th-details) { flex-basis: 100%; } }
-  .summary em { color: var(--ink); }
-  .cover { margin: var(--follow) 0 0; border: var(--rw) solid var(--ink); }
-  .cover img { display: block; width: 100%; height: auto; }
-  .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: var(--follow); }
 </style>
