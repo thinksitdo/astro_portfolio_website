@@ -96,6 +96,9 @@ const links = [
   // Arriving from another page: run t from 1 (docked) down to the scroll's own value over ARRIVE_MS
   const ARRIVE_MS = 700;
   let arrive = slot && document.documentElement.classList.contains('fig-arrive') ? performance.now() : 0;
+  // Leaving the homepage for another page: run t from where it is up to 1 (docked) over LEAVE_MS, then go
+  const LEAVE_MS = 450;
+  let leave = 0, leaveFrom = 0;
   const place = () => {
     const d = fig.offsetWidth;
     const bar = header.querySelector<HTMLElement>('.bar')!;
@@ -110,6 +113,10 @@ const links = [
         const a = Math.min(1, (performance.now() - arrive) / ARRIVE_MS);
         t = Math.max(t, 1 - ease(a));
         if (a >= 1) { arrive = 0; document.documentElement.classList.remove('fig-arrive'); }
+      }
+      if (leave) {
+        const a = Math.min(1, (performance.now() - leave) / LEAVE_MS);
+        t = Math.max(t, leaveFrom + (1 - leaveFrom) * ease(a));
       }
       x = r.left + (dock.x - r.left) * t;
       y = r.top + (dock.y - r.top) * t;
@@ -135,6 +142,33 @@ const links = [
   addEventListener('resize', place);
   // One loop drives the arrival; it stops once the figure is in place
   if (arrive) { const loop = () => { place(); if (arrive) requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+  // Leaving the homepage: a click on a link to another page of the site first glides the figure into its place
+  // in the header, where the next page shows it, then follows the link. New tabs, downloads, links within the
+  // page, other sites, reduced motion, an open menu and a figure that's already docked all go straight through
+  if (slot && !still) {
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!a || a.target && a.target !== '_self' || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      if (document.querySelector('#site-menu[open]')) return;
+      const now = ease(Math.min(1, Math.max(0, scrollY / 260)));
+      if (now >= 0.99 || leave) return;
+      e.preventDefault();
+      leaveFrom = now;
+      leave = performance.now();
+      const loop = () => {
+        place();
+        if (performance.now() - leave < LEAVE_MS) requestAnimationFrame(loop);
+        else location.href = url.href;
+      };
+      requestAnimationFrame(loop);
+    });
+    // Coming back with the Back button can restore this page as it was left, mid-glide: put the figure back
+    addEventListener('pageshow', (e) => { if (e.persisted) { leave = 0; place(); } });
+  }
   document.fonts?.ready.then(place);
   place();
 </script>
