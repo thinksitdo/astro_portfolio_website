@@ -8,11 +8,12 @@ import { getProjects, kindLabel, projectUrl, type Project } from '../../lib/cont
 import { HERO_WIDTH, resolveImage, shareImage } from '../../lib/images';
 
 export async function getStaticPaths() {
+  // Next steps through projects of the same kind: research projects to research projects, artistic to artistic
   const projects = await getProjects();
-  return projects.map((entry, i) => ({
-    params: { slug: entry.id },
-    props: { entry, next: projects[(i + 1) % projects.length] },
-  }));
+  return projects.map((entry) => {
+    const same = projects.filter((p) => p.data.kind === entry.data.kind);
+    return { params: { slug: entry.id }, props: { entry, next: same[(same.indexOf(entry) + 1) % same.length] } };
+  });
 }
 
 interface Props { entry: Project; next: Project }
@@ -31,8 +32,8 @@ const { Content } = await render(entry);
       { label: 'Role', value: d.details },
       { label: 'Year', value: d.year },
     ]}
-    next={{ label: 'TODO', title: next.data.title, href: projectUrl(next) }}
-    back={{ label: '← Back to academic and artistic', href: '/academic-artistic/' }}
+    next={{ label: d.kind === 'academic' ? 'Next research project' : 'Next project', title: next.data.title, href: projectUrl(next) }}
+    back={d.kind === 'academic' ? { label: '← Back to research', href: '/research/' } : { label: '← Back to artistic projects', href: '/academic-artistic/' }}
   >
     <Content />
   </CaseStudy>
