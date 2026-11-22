@@ -20,10 +20,9 @@ const cases = defineCollection({
     activities: z.string(),
     year: z.coerce.string(),
     order: z.number(),
-    task: z.string(),
     intro: z.string(),
-    /** Optional short text for list rows, written to fit two lines. Left out: the list shows the first 24 words of the intro */
-    excerpt: z.string().optional(),
+    /** What the case achieved, in a line. Shown as Outcome in the case's details and under its title in lists */
+    outcome: z.string(),
     heroImage: z.string(),
     heroAlt: z.string().optional(),
     /** Optional portrait image (1200 × 1680) for the homepage slideshow. Empty: the case is left out of it */

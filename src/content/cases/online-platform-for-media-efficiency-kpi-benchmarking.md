@@ -9,9 +9,8 @@ activities: "UX Design, Service Design"
 year: "2016"
 legacyUrl: "https://scottrobinson.co.uk/project/online-platform-for-media-efficiency-kpi-benchmarking/"
 order: 7
-task: "TODO"
 intro: "Through acquisitions, Ebiquity’s Strategic Media Consultancy had ended up with several methodologies for scoring digital media efficiency, much of it running on Excel macros.…"   # TODO excerpt from current site, replace with full intro
-excerpt: "Bringing several Excel-based scoring methods into one online platform for benchmarking media efficiency."
+outcome: "Bringing several Excel-based scoring methods into one online platform for benchmarking media efficiency."
 heroImage: "TODO"
 heroPortrait: ""
 thumbnail: "TODO"

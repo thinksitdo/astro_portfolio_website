@@ -59,7 +59,7 @@ export function caseRows(cases: Case[], fourth: 'year-read' | 'client-year') {
     return {
       href: caseUrl(c),
       title: c.data.title,
-      summary: listSummary(c.data.excerpt, c.data.intro),
+      summary: listSummary(c.data.outcome, c.data.intro),
       tags: c.data.categories,
       col3: c.data.categories.join(' · '),
       col4: fourth === 'year-read'

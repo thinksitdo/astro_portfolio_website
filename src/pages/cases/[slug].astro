@@ -18,7 +18,7 @@ const { entry, next } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 ---
-<BaseLayout title={d.title} description={isTodo(d.task) ? undefined : d.task} image={shareImage(entry.filePath, d.thumbnail)} ogType="article" bodyFont="inter">
+<BaseLayout title={d.title} description={isTodo(d.outcome) ? undefined : d.outcome} image={shareImage(entry.filePath, d.thumbnail)} ogType="article" bodyFont="inter">
   <CaseStudy
     type={d.type}
     title={d.title}
@@ -30,7 +30,7 @@ const { Content } = await render(entry);
       { label: 'Role', value: d.role },
       { label: 'Year', value: d.year },
       { label: 'Category', chips: d.categories },
-      { label: 'Task', value: d.task },
+      { label: 'Outcome', value: d.outcome },
     ]}
     next={{ label: 'Next case', title: next.data.title, href: caseUrl(next) }}
     back={{ label: '← Back to cases', href: '/cases/' }}

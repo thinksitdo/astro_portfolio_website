@@ -9,9 +9,8 @@ activities: "Workshop facilitation, experience mapping, remote usability testing
 year: "2019"
 legacyUrl: "https://scottrobinson.co.uk/project/auditing-student-digital-experience-in-a-russell-group-university/"
 order: 3
-task: "Understanding how different groups of students experienced digital services and administrative processes at different stages of university life."
 intro: "A Russell Group university wanted to understand how different groups of students, from prospective students to those already studying, experienced its digital services and administrative processes. I designed and led whiteboarding workshops with students and administrative staff, alongside a programme of remote usability testing. The research produced experience maps for four student groups and a short film I edited from the sessions, which we presented to senior stakeholders."
-excerpt: "Personas, experience maps and a film of students at work that fed into the university's digital strategy."
+outcome: "Personas, experience maps and a film of students at work that fed into the university's digital strategy."
 heroImage: "/media/uol-hero.jpg"
 heroAlt: ""
 heroPortrait: ""
