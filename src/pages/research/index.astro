@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackLink from '../../components/BackLink.astro';
 import RowList from '../../components/RowList.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
+import Details from '../../components/Details.astro';
 import { getProjects, getPublications, projectRows, publicationRows } from '../../lib/content';
 
 const THESIS_DOWNLOAD = 'https://research.gold.ac.uk/id/eprint/40427/';
@@ -18,10 +19,10 @@ const pubs = await getPublications();
 
 const areas = ['Practice-as-research', 'Embodied design', 'Somatic practice', 'Product design', 'Experience design', 'UX', 'Theatre', 'Performance', 'Sound', 'Walking-as-research', 'Routesetting', 'Climbing'];
 const facts = [
-  ['Degree', 'Practice-based PhD in Design'],
-  ['Institution', 'Goldsmiths, University of London'],
-  ['Funding', 'AHRC Design Star'],
-  ['Completed', 'April 2026'],
+  { label: 'Degree', value: 'Practice-based PhD in Design' },
+  { label: 'Institution', value: 'Goldsmiths, University of London' },
+  { label: 'Funding', value: 'AHRC Design Star' },
+  { label: 'Completed', value: 'April 2026' },
 ];
 ---
 <BaseLayout
@@ -40,10 +41,11 @@ const facts = [
     <section class="g r-sec thesis" aria-labelledby="thesis-h">
       <h2 class="statement big" id="thesis-h">The <em>thesis</em></h2>
       <h3 class="statement th-title">Bodies (in)form: Reconceptualising Embodied Design as Intercorporeal Encounters</h3>
-      <div class="facts">
-        {facts.map(([k, v]) => <p><b class="label">{k}<span class="visually-hidden">:</span></b> <span>{v}</span></p>)}
+      <!-- As the top of a case page: the summary on the left, the details stacked on the right -->
+      <div class="th-row">
+        <p class="copy summary"><em>What does it mean to become an embodied designer, or to be an embodied designer in a continual state of becoming?</em> Drawing on feminist post-phenomenology, particularly the work of Gail Weiss and Sara Ahmed, the thesis re-envisions design activities as <em>encounters</em>: intercorporeal sites of practice, constituted socially, culturally, spatially and temporally in, through and alongside the bodies taking part. It tests the idea through two practice projects, with performer trainers and with routesetters at Mile End Wall.</p>
+        <Details rows={facts} class="th-details" />
       </div>
-      <p class="copy summary"><em>What does it mean to become an embodied designer, or to be an embodied designer in a continual state of becoming?</em> Drawing on feminist post-phenomenology, particularly the work of Gail Weiss and Sara Ahmed, the thesis re-envisions design activities as <em>encounters</em>: intercorporeal sites of practice, constituted socially, culturally, spatially and temporally in, through and alongside the bodies taking part. It tests the idea through two practice projects, with performer trainers and with routesetters at Mile End Wall.</p>
       <figure class="cover"><img src="/media/thesis-cover-spread.jpg" width="2500" height="1154" loading="lazy" alt="The thesis Bodies (in)form, its black cover beside an open spread from Chapter 3 showing the public installation at Goldsmiths" /></figure>
       <div class="cta">
         <a class="btn" href={THESIS_DOWNLOAD} rel="external">Download thesis<svg class="down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"></path></svg></a>
@@ -80,10 +82,10 @@ const facts = [
 
   /* The thesis: its title, the facts in a row, a short summary, the cover and two buttons */
   .th-title { max-width: 24em; margin: var(--follow) 0 0; font-size: clamp(1.5rem, calc(1rem + 1.2vw), 2.25rem); line-height: 1.15; }
-  .facts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .facts p { display: flex; flex-direction: column; gap: 8px; }
-  .facts b { color: var(--grey); }
-  .summary { max-width: var(--read); margin-top: 24px; }
+  .th-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--follow) var(--gap); margin-top: var(--follow); }
+  .summary { flex: 0 0 calc(50% - var(--gap) / 2); }
+  .th-row :global(.th-details) { flex: 0 0 calc(41.667% - var(--gap) * 7 / 12); }
+  @media (max-width: 760px) { .summary, .th-row :global(.th-details) { flex-basis: 100%; } }
   .summary em { color: var(--ink); }
   .cover { margin: var(--follow) 0 0; border: var(--rw) solid var(--ink); }
   .cover img { display: block; width: 100%; height: auto; }

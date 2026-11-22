@@ -1,0 +1,47 @@
+---
+// A list of details: a grey mono label above each value, thin ink rules between them and at the top and bottom.
+// Used for a case's details (Client, Role…), the thesis facts on the Research and Thesis pages, and anywhere else
+// that lists facts, so they all look the same. Placement (width, margins) comes from the page through `class`.
+//
+// Plain paragraphs, label first, rather than a definition list: Safari's Reader view sets a definition list
+// with each value indented under its label, and paragraphs read as "Client: KiteEdge".
+import { isTodo } from '../lib/content';
+
+export interface Detail {
+  label: string;
+  value?: string;
+  /** Trusted HTML, for a value with a link in it */
+  html?: string;
+  /** Values set as small boxed tags (the case's category) */
+  chips?: string[];
+}
+interface Props {
+  rows: Detail[];
+  class?: string;
+}
+const { rows, class: cls } = Astro.props;
+---
+<div class:list={['details', cls]}>
+  {rows.map((row) => (
+    <p>
+      <b class="label">{row.label}<span class="visually-hidden">:</span></b>
+      <span class="v">
+        {row.html
+          ? <Fragment set:html={row.html} />
+          : row.chips
+          ? <span class="tags">{row.chips.map((c) => <span class="tag">{c}</span>)}</span>
+          : isTodo(row.value) ? <span class="todo">TODO</span> : row.value}
+      </span>
+    </p>
+  ))}
+</div>
+
+<style>
+  .details p { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px 0; border-top: 1px solid var(--ink); }
+  .details p:last-child { border-bottom: 1px solid var(--ink); }
+  .details b { color: var(--grey); }
+  .v { font-size: clamp(1rem, calc(0.75rem + 0.4vw), 1.125rem); line-height: 1.4; }
+  .v :global(a) { border-bottom: 1px solid currentColor; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 4px 8px; border: var(--rw) solid var(--ink); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+</style>

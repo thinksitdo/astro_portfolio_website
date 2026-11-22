@@ -4,6 +4,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
 import BackLink from '../../components/BackLink.astro';
+import Details from '../../components/Details.astro';
+
+const facts = [
+  { label: 'Degree', value: 'Practice-based PhD' },
+  { label: 'Institution', value: 'Goldsmiths, University of London' },
+  { label: 'Funding', value: 'AHRC' },
+  { label: 'Completed', value: 'April 2026' },
+];
 ---
 <BaseLayout
   title="Bodies (in)form"
@@ -13,7 +21,9 @@ import BackLink from '../../components/BackLink.astro';
 <section class="g th th-hero"><div class="th-in">
 <BackLink href="/research/">Back to research</BackLink>
 <h1 class="statement">Bodies (in)form: Reconceptualising Embodied Design as Intercorporeal Encounters</h1>
-<div class="th-facts"><div><span class="label">Degree</span><span>Practice-based PhD</span></div><div><span class="label">Institution</span><span>Goldsmiths, University of London</span></div><div><span class="label">Funding</span><span>AHRC</span></div><div><span class="label">Completed</span><span>April 2026</span></div><a class="th-dl" href="https://research.gold.ac.uk/id/eprint/40427/"><span class="label">→</span><span>Download full thesis</span></a></div>
+<!-- The facts in the same style as a case's details, then the download -->
+<Details rows={facts} class="th-details" />
+<a class="btn th-dl" href="https://research.gold.ac.uk/id/eprint/40427/" rel="external">Download full thesis<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"></path></svg></a>
 </div></section>
 <section class="g th th-cover"><div class="th-in"><img src="/media/thesis-cover-spread.jpg" width="2500" height="1154" alt="The thesis Bodies (in)form, its black cover beside an open spread from Chapter 3 showing the public installation at Goldsmiths"></div></section>
 <section class="g th th-quote"><div class="th-in"><blockquote><p class="statement">“Being embodied is never a private affair but is always already mediated… with other human and nonhuman bodies.”</p><footer class="label">Gail Weiss, <cite>Body Images: Embodiment as Intercorporeality</cite>, 1999, p. 5</footer></blockquote></div></section>
@@ -32,13 +42,8 @@ import BackLink from '../../components/BackLink.astro';
   /* Top: back link, title, the facts as a row of ruled cells ending in the download */
   section.g.th-hero { padding-top: var(--hero-top); }
   .th-hero h1 { max-width: 18ch; margin: 24px 0 0; font-size: clamp(2.5rem, calc(1.25rem + 3.611vw), 6rem); line-height: 1.04; }
-  .th-facts { display: flex; flex-wrap: wrap; margin-top: var(--block); border-top: var(--rw) solid var(--ink); border-bottom: var(--rw) solid var(--ink); }
-  .th-facts > * { flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; padding: 16px 24px 16px 0; }
-  .th-facts > * > span:first-child { color: var(--grey); }
-  .th-facts > * > span:last-child { font-family: var(--serif); font-size: clamp(1.25rem, calc(0.625rem + 0.906vw), 1.625rem); line-height: 1.15; letter-spacing: -.02em; }
-  .th-dl { padding-left: 24px !important; background: var(--hl-bg); color: var(--hl-ink); transition: background-color .15s; }
-  .th-dl:hover { background: var(--ink); color: var(--bg); }
-  .th-dl > span:first-child { color: inherit !important; }
+  .th-in > :global(.th-details) { max-width: 480px; margin-top: var(--block); }
+  .th-dl { display: flex; width: fit-content; margin-top: var(--follow); }
   /* Images */
   .th-cover img, .th-spread img { width: 100%; height: auto; border: var(--rw) solid var(--ink); }
   .th-placeholder { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 7; padding: 16px; border: var(--rw) solid var(--ink); background: var(--hl-bg); color: var(--hl-ink); text-align: center; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }

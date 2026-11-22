@@ -8,6 +8,7 @@
 import PasswordGate from './PasswordGate.astro';
 import ContactBlock from './ContactBlock.astro';
 import Lightbox from './Lightbox.astro';
+import Details from './Details.astro';
 import BackLink from './BackLink.astro';
 import { isTodo } from '../lib/content';
 import { encryptArticle } from '../lib/case-crypto';
@@ -40,22 +41,7 @@ const payload = type === 'protected' ? encryptArticle(await Astro.slots.render('
   <BackLink href={back.href}>{backLabel}</BackLink>
   <h1 class="statement">{title}</h1>
   <p class="cs-intro">{isTodo(intro) ? <span class="todo">TODO</span> : intro}</p>
-  <!-- The details as plain paragraphs, label first, rather than a definition list: Safari's Reader view sets a
-       definition list with each value indented under its label, and paragraphs read as "Client: KiteEdge" -->
-  <div class="cs-meta">
-    {meta.map((row) => (
-      <p>
-        <b class="label">{row.label}<span class="visually-hidden">:</span></b>
-        <span class="v">
-          {row.html
-            ? <Fragment set:html={row.html} />
-            : row.chips
-            ? <span class="tags">{row.chips.map((c) => <span class="tag">{c}</span>)}</span>
-            : isTodo(row.value) ? <span class="todo">TODO</span> : row.value}
-        </span>
-      </p>
-    ))}
-  </div>
+  <Details rows={meta} class="cs-meta" />
 </section>
 
 {showImageBand && <section class="g cs-image" aria-label="Project image">
@@ -116,14 +102,7 @@ const payload = type === 'protected' ? encryptArticle(await Astro.slots.render('
   section.g.cs-hero { display: flex; flex-wrap: wrap; align-items: flex-start; }
   .cs-hero h1 { flex: 0 0 100%; max-width: none; padding-right: calc(16.667% + var(--gap) / 6); font-size: clamp(2.25rem, calc(1.125rem + 3.35vw), 5.5rem); }
   .cs-intro { flex: 0 0 calc(50% - var(--gap) / 2); margin-top: var(--follow); font-size: clamp(1.125rem, calc(0.562rem + 0.775vw), 1.438rem); line-height: 1.65; font-weight: 400; }
-  .cs-meta { flex: 0 0 calc(41.667% - var(--gap) * 7 / 12); margin: var(--follow) 0 0 auto; }
-  .cs-meta p { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid var(--ink); }
-  .cs-meta p:last-child { border-bottom: 1px solid var(--ink); }
-  .cs-meta b { color: var(--grey); }
-  .cs-meta .v { margin: 0; font-size: clamp(1rem, calc(0.75rem + 0.4vw), 1.125rem); line-height: 1.4; }
-  .cs-meta .v :global(a) { border-bottom: 1px solid currentColor; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag { padding: 4px 8px; border: var(--rw) solid var(--ink); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .cs-hero :global(.cs-meta) { flex: 0 0 calc(41.667% - var(--gap) * 7 / 12); margin: var(--follow) 0 0 auto; }
 
   /* The project image */
   section.g.cs-image { padding-bottom: var(--sec); }
@@ -175,6 +154,6 @@ const payload = type === 'protected' ? encryptArticle(await Astro.slots.render('
   :global(.cs-next + .contact-block) { padding-top: calc(var(--sec) * 4 / 3); }
 
   @media (max-width: 760px) {
-    .cs-hero h1, .cs-intro, .cs-meta { flex-basis: 100%; max-width: none; padding-right: 0; }
+    .cs-hero h1, .cs-intro, .cs-hero :global(.cs-meta) { flex-basis: 100%; max-width: none; padding-right: 0; }
   }
 </style>
