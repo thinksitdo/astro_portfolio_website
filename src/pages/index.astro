@@ -72,12 +72,10 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l
   .lede { max-width: 36em; margin-top: 32px; font-size: clamp(1.0625rem, calc(0.75rem + 0.5vw), 1.3125rem); line-height: 1.65; font-weight: 400; color: var(--body); }
   .lede b { font-weight: 600; color: var(--ink); }
   /* What Scott does and where, in small grey text, between the strap and the buttons */
-  .specs { margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--grey); }
+  .specs { margin-top: 16px; font: 500 13px/1.6 var(--mono); letter-spacing: .01em; color: var(--grey); }
   .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
 
-  /* Cases and publications: the details line under each item in the sans, not mono. The lists run the full
-     width of the column, as the hero does */
-  #work :global(.row .m), #research .row .m { font: 400 15px/1.4 var(--sans); letter-spacing: 0; }
+  /* The lists run the full width of the column, as the hero does. Their details lines stay in mono (global.css) */
 
   /* Sections: --sec above each and 24px below, the same as the hero, so the gap between sections matches the
      smallest gap under the hero. What follows each title starts --follow
