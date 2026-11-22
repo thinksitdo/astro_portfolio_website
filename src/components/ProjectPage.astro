@@ -1,0 +1,32 @@
+---
+// One academic or performance project. Research projects live at /research/<slug>/ and performance projects at
+// /performance/<slug>/; both use the case study Full layout, without the password gate.
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseStudy from './CaseStudy.astro';
+import { kindLabel, projectUrl, type Project } from '../lib/content';
+import { HERO_WIDTH, resolveImage, shareImage } from '../lib/images';
+
+interface Props { entry: Project; next: Project }
+const { entry, next } = Astro.props;
+const d = entry.data;
+const research = d.kind === 'academic';
+const { Content } = await render(entry);
+---
+<BaseLayout title={d.title} description={d.summary} image={shareImage(entry.filePath, d.thumbnail)} ogType="article" bodyFont="inter">
+  <CaseStudy
+    type="full"
+    title={d.title}
+    intro={d.summary}
+    heroImage={resolveImage(entry.filePath, d.thumbnail, HERO_WIDTH)}
+    meta={[
+      { label: 'Type', chips: [kindLabel(d.kind)] },
+      { label: 'Role', value: d.details },
+      { label: 'Year', value: d.year },
+    ]}
+    next={{ label: research ? 'Next research project' : 'Next performance', title: next.data.title, href: projectUrl(next) }}
+    back={research ? { label: '← Back to research', href: '/research/' } : { label: '← Back to performance', href: '/performance/' }}
+  >
+    <Content />
+  </CaseStudy>
+</BaseLayout>

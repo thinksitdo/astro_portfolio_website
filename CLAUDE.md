@@ -14,6 +14,10 @@ tracking), not Inter Tight; headings that were serif stay serif:
   the right: Client, Role, Year, Category, Task; flex, not a grid). Below it, the password box and write-up
   sit in one centred 720px column (`--read`), text left-aligned; images and the next-case row use the full
   width.
+- Sections: Cases (commercial), Research (/research/: thesis summary, research projects at /research/<slug>/,
+  publications; the thesis in full at /thesis/), Performance (/performance/: theatre, performance and live music
+  projects at /performance/<slug>/), About, Contact. Projects with kind academic are research projects; kind
+  artistic are performance. Old /academic-artistic/ addresses redirect (astro.config.mjs).
 - The image lightbox keeps its small grid (prev, image, next); Scott chose to leave it.
 - Colour contrast meets WCAG AA (4.5:1 for small text) in both themes. Light: `--grey` #707070 (4.95:1),
   `--hl-ink` #c00066 (5.1:1 on the pink marker). Check new colours before using them.

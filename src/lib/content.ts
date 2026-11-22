@@ -28,8 +28,9 @@ export async function getProjects(): Promise<Project[]> {
   return entries.sort((a, b) => a.data.order - b.data.order);
 }
 
-export const projectUrl = (entry: Project) => `/academic-artistic/${entry.id}/`;
-export const kindLabel = (kind: 'academic' | 'artistic') => (kind === 'academic' ? 'Academic' : 'Artistic');
+/** Research projects (kind academic) live under Research, performance projects (kind artistic) under Performance */
+export const projectUrl = (entry: Project) => `/${entry.data.kind === 'academic' ? 'research' : 'performance'}/${entry.id}/`;
+export const kindLabel = (kind: 'academic' | 'artistic') => (kind === 'academic' ? 'Research' : 'Performance');
 
 /** Fallback for list rows without an excerpt: the start of the text, at most 24 words, then an ellipsis */
 export function excerpt(text: string, words = 24) {
@@ -76,7 +77,7 @@ export function projectRows(projects: Project[]) {
     title: p.data.title,
     summary: listSummary(p.data.excerpt, p.data.summary),
     tags: [kindLabel(p.data.kind)],
-    col3: kindLabel(p.data.kind),
+    col3: '',   // each list holds one kind (Research or Performance), so the kind isn't repeated on every line
     col4: [p.data.details, p.data.year],
     thumbnail: thumbSrc(p),
   }));

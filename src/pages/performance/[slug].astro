@@ -1,0 +1,14 @@
+---
+// Performance projects: one page each. Next steps through the performance projects only
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getProjects, type Project } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = (await getProjects()).filter((p) => p.data.kind === 'artistic');
+  return projects.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: projects[(i + 1) % projects.length] } }));
+}
+
+interface Props { entry: Project; next: Project }
+const { entry, next } = Astro.props;
+---
+<ProjectPage entry={entry} next={next} />

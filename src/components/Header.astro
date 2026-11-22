@@ -4,17 +4,13 @@
 // The stepping figure (a link home) starts large in the homepage slot (.fig-slot) and, as the page scrolls,
 // shrinks and moves up into the header's left edge. On other pages it sits there from the start.
 import ThemeSwitch from './ThemeSwitch.astro';
-import { getProjects, projectUrl } from '../lib/content';
 
 const path = Astro.url.pathname;
-// Research projects live under /academic-artistic/ but belong to Research, so they mark Research as current
-const researchProjects = (await getProjects()).filter((p) => p.data.kind === 'academic').map(projectUrl);
-const isResearchProject = researchProjects.includes(path);
 const links = [
   { label: 'Cases', href: '/cases/' },
   { label: 'Research', href: '/research/', also: ['/thesis/', '/publications/'] },
   { label: 'About', href: '/about/' },
-  { label: 'Artistic', href: '/academic-artistic/' },
+  { label: 'Performance', href: '/performance/' },
   { label: 'Contact', href: '/contact/' },
 ];
 ---
@@ -33,7 +29,7 @@ const links = [
       </script>
     )}
     <nav class="links label" aria-label="Main">
-      {links.map((l) => <a href={l.href} aria-current={(l.href === '/research/' && isResearchProject) || (!(l.href === '/academic-artistic/' && isResearchProject) && [l.href, ...(l.also ?? [])].some((h) => path.startsWith(h))) ? 'page' : undefined}>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} aria-current={[l.href, ...(l.also ?? [])].some((h) => path.startsWith(h)) ? 'page' : undefined}>{l.label}</a>)}
     </nav>
     <button class="burger menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 20 10" aria-hidden="true"><path d="M1 1h18M1 9h12"></path></svg></button>
   </div>

@@ -5,11 +5,11 @@ import RowList from '../../components/RowList.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
 import { getProjects, projectRows } from '../../lib/content';
 
-// Artistic projects only; the academic ones are research projects and live on the Research page
+// Performance projects only; the academic ones are research projects and live on the Research page
 const projects = (await getProjects()).filter((p) => p.data.kind === 'artistic');
 ---
-<BaseLayout title="Artistic projects" description="Artistic projects with theatre practitioners, musicians and performers." bodyFont="inter">
-  <ListHero title="Artistic projects" size="lg" />
+<BaseLayout title="Performance" description="Theatre, performance and live music, made with theatre practitioners, musicians and performers." bodyFont="inter">
+  <ListHero title="Performance" size="lg" />
   <section class="g list">
     <RowList
       rows={projectRows(projects)}
