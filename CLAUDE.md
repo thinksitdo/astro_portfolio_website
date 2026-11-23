@@ -17,7 +17,7 @@ tracking), not Inter Tight; headings that were serif stay serif:
 - Sections: Cases (commercial), Research (/research/: thesis summary, research projects at /research/<slug>/,
   publications; the thesis in full at /thesis/), Performance (/performance/: theatre, performance and live music
   projects at /performance/<slug>/), About, Contact. Projects with kind academic are research projects; kind
-  artistic are performance. Old /academic-artistic/ addresses redirect (astro.config.mjs).
+  artistic are performance.
 - The image lightbox keeps its small grid (prev, image, next); Scott chose to leave it.
 - Colour contrast meets WCAG AA (4.5:1 for small text) in both themes. Light: `--grey` #707070 (4.95:1),
   `--hl-ink` #c00066 (5.1:1 on the pink marker). Check new colours before using them.
