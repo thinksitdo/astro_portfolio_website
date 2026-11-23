@@ -6,7 +6,7 @@ import { z } from 'astro/zod';
 // and the pages show TODO visibly rather than failing the build.
 
 // The page's address on the old site, for redirects. Left empty ("") for a case with no old page
-const legacyUrl = z.string().url().or(z.literal(''));
+const legacyUrl = z.string().url().or(z.literal('')).default('');   // left out: no old page
 
 const cases = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/cases' }),
@@ -17,7 +17,8 @@ const cases = defineCollection({
     categories: z.array(z.string()),
     client: z.string(),
     role: z.string(),
-    activities: z.string(),
+    /** No longer shown on the case page; kept for older files that still have it */
+    activities: z.string().optional(),
     year: z.coerce.string(),
     order: z.number(),
     intro: z.string(),
