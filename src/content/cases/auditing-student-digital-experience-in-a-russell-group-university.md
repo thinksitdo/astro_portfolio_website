@@ -5,14 +5,13 @@ type: protected
 categories: ["Research"]
 client: "Russell Group university, via Precedent"
 role: "UX Lead"
-activities: "Workshop facilitation, experience mapping, remote usability testing, research playback"
 year: "2019"
 legacyUrl: "https://scottrobinson.co.uk/project/auditing-student-digital-experience-in-a-russell-group-university/"
-order: 3
+order: 6
+outcome: "Put students' own voices in front of senior stakeholders, and informed the university's digital strategy discussions."
 intro: "A Russell Group university wanted to understand how different groups of students, from prospective students to those already studying, experienced its digital services and administrative processes. I designed and led whiteboarding workshops with students and administrative staff, alongside a programme of remote usability testing. The research produced experience maps for four student groups and a short film I edited from the sessions, which we presented to senior stakeholders."
-outcome: "Personas, experience maps and a film of students at work that fed into the university's digital strategy."
 heroImage: "/media/uol-hero.jpg"
-heroAlt: ""
+heroAlt: "TODO describe image"
 heroPortrait: ""
 thumbnail: "/media/uol-thumbnail.jpg"
 ---
@@ -29,12 +28,12 @@ I designed and led a series of whiteboarding workshops with students and adminis
 
 Alongside this, I led a programme of remote usability testing of the university website with current students, prospective students, faculty members and academics from other institutions. This gave us another way of seeing the organisation from the outside: where its structure made sense to the people working within it but became harder to understand when encountered through its digital services.
 
-thumbnail: "/media/uol-student-maps.jpg"
+![TODO caption](/media/uol-student-maps.jpg "TODO caption")
 
 ## Letting stakeholders hear students directly
 
 The research resulted in a set of personas expressed as experience maps, together with a short film I edited from the usability sessions. We presented the work to senior stakeholders as part of a wider programme looking at the university's digital services. The film was particularly effective because stakeholders could see and hear students encountering the problems we had identified rather than only reading about them in a report.
 
-thumbnail: "/media/uol-presentation.jpg"
+![TODO caption](/media/uol-presentation.jpg "TODO caption")
 
 The work became part of a broader internal discussion about the university's future digital strategy and how its services might better reflect the student experience.

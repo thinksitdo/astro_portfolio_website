@@ -75,3 +75,4 @@ The CodeRed stock reviews showed how uneven real data could be. Some had ratings
 The strategy helped the business deliver its MVP, focused on relationships. It had a visually navigable graph built on GICS and our own industry knowledge, and search suggestions drawn from keyword relationships in the graph. Composable search blocks made Boolean search available to any user, and search results linked through to the sections of each document that made it relevant.
 
 Internal resistance to interviewing prospective users and market experts was overcome, which led to better backlog prioritisation. Shared physical workspaces improved communication between business and development teams, and rapid prototyping became part of the existing development cycle.
+
