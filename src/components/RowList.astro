@@ -52,6 +52,25 @@ const parts = (r: Row) => [r.col3, ...r.col4].filter((v) => v && !isTodo(v));
     ))}
   </div>
   <div class="pop" aria-hidden="true"><img alt="" hidden /><span class="pop-text" hidden></span></div>
+  {filters.length > 0 && (
+    <script is:inline>
+      // A filter in the address (?category=…) is applied here, as the list is read and before it is first shown,
+      // so the page never shows All first and then switches. The script below wires up the buttons afterwards
+      (function () {
+        var list = document.currentScript.parentElement;
+        var wanted = new URLSearchParams(location.search).get('category');
+        if (!wanted) return;
+        var chips = list.querySelectorAll('[data-filter]');
+        var match = null;
+        for (var i = 1; i < chips.length; i++) if (chips[i].dataset.filter === wanted) match = chips[i];
+        if (!match) return;
+        for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', chips[j] === match ? 'true' : 'false');
+        list.querySelectorAll('a.row').forEach(function (row) {
+          row.hidden = JSON.parse(row.dataset.tags || '[]').indexOf(wanted) === -1;
+        });
+      })();
+    </script>
+  )}
 </div>
 
 <style>
