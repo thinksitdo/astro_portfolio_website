@@ -14,6 +14,8 @@ export interface Detail {
   html?: string;
   /** Values set as small boxed tags (the case's category) */
   chips?: string[];
+  /** Where each tag links, in the same order as chips (left out: tags are plain) */
+  chipLinks?: string[];
 }
 interface Props {
   rows: Detail[];
@@ -29,7 +31,9 @@ const { rows, class: cls } = Astro.props;
         {row.html
           ? <Fragment set:html={row.html} />
           : row.chips
-          ? <span class="tags">{row.chips.map((c) => <span class="tag">{c}</span>)}</span>
+          ? <span class="tags">{row.chips.map((c, i) => row.chipLinks?.[i]
+              ? <a class="tag link" href={row.chipLinks[i]}>{c}</a>
+              : <span class="tag">{c}</span>)}</span>
           : isTodo(row.value) ? <span class="todo">TODO</span> : row.value}
       </span>
     </p>
@@ -43,5 +47,10 @@ const { rows, class: cls } = Astro.props;
   .v { font-size: clamp(1rem, calc(0.75rem + 0.4vw), 1.125rem); line-height: 1.4; }
   .v :global(a) { border-bottom: 1px solid currentColor; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag { padding: 4px 8px; border: var(--rw) solid var(--ink); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .tag { display: inline-block; padding: 4px 8px; border: var(--rw) solid var(--ink); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  /* A tag that links (to the filtered list) hovers like the buttons: pink, lifted on a hard shadow, pressed flat */
+  .v .tag.link { border-bottom: var(--rw) solid var(--ink); transition: transform .12s ease, box-shadow .12s ease, background-color .15s, color .15s; }
+  .tag.link:hover { background: var(--hl-bg); color: var(--hl-ink); transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+  .tag.link:active { transform: translate(1px, 1px); box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { .tag.link { transition: none; } }
 </style>

@@ -29,7 +29,7 @@ const { Content } = await render(entry);
       { label: 'Client', value: d.client },
       { label: 'Role', value: d.role },
       { label: 'Year', value: d.year },
-      { label: 'Category', chips: d.categories },
+      { label: 'Category', chips: d.categories, chipLinks: d.categories.map((c) => `/cases/?category=${encodeURIComponent(c)}`) },
       { label: 'Outcome', value: d.outcome },
     ]}
     next={{ label: 'Next case', title: next.data.title, href: caseUrl(next) }}

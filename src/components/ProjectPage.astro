@@ -20,7 +20,7 @@ const { Content } = await render(entry);
     intro={d.summary}
     heroImage={resolveImage(entry.filePath, d.thumbnail, HERO_WIDTH)}
     meta={[
-      { label: 'Type', chips: [kindLabel(d.kind)] },
+      { label: 'Type', chips: [kindLabel(d.kind)], chipLinks: [research ? '/research/' : '/performance/'] },
       { label: 'Role', value: d.details },
       { label: 'Year', value: d.year },
     ]}

@@ -69,12 +69,22 @@ const parts = (r: Row) => [r.col3, ...r.col4].filter((v) => v && !isTodo(v));
     const text = pop.querySelector<HTMLElement>('.pop-text')!;
     const placeholders = list.dataset.thumbPlaceholders !== 'false';
 
-    // Filters
-    chips.forEach((chip, i) => chip.addEventListener('click', () => {
+    // Filters. The chosen one goes into the address (?category=…), so a filtered list can be linked to and
+    // shared; the category badge on each case page links here that way
+    const choose = (chip: HTMLButtonElement, i: number) => {
       chips.forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
       rows.forEach((row) => { row.hidden = i > 0 && !JSON.parse(row.dataset.tags || '[]').includes(chip.dataset.filter); });
+    };
+    chips.forEach((chip, i) => chip.addEventListener('click', () => {
+      choose(chip, i);
       close();
+      const url = new URL(location.href);
+      if (i > 0) url.searchParams.set('category', chip.dataset.filter || ''); else url.searchParams.delete('category');
+      history.replaceState(null, '', url);
     }));
+    const wanted = new URLSearchParams(location.search).get('category');
+    const start = chips.findIndex((c, i) => i > 0 && c.dataset.filter === wanted);
+    if (start > 0) choose(chips[start], start);
 
     // The thumbnail sits up and to the right of the cursor, and flips left near the edge. It waits until
     // the cursor rests on a row (350ms), so sweeping down the list doesn't flash every image; a few pixels
